@@ -1,0 +1,46 @@
+name: 작업 기록
+description: 작업 내역을 기록합니다
+title: "[작업] "
+labels: ["작업"]
+body:
+  # ① 작업명 - 한 줄 입력
+  - type: input
+    id: task-name
+    attributes:
+      label: 작업명
+      placeholder: 예) 구현범위 정하기
+    validations:
+      required: true
+
+  # ② 작업내역 - 여러 줄 입력
+  - type: textarea
+    id: task-detail
+    attributes:
+      label: 작업내역
+      placeholder: |
+        - 한 일 1
+        - 한 일 2
+    validations:
+      required: true
+
+  # ③ 경과시간 - 한 줄 입력
+  - type: input
+    id: elapsed
+    attributes:
+      label: 경과시간
+      placeholder: 예) 2시간 30분
+    validations:
+      required: true
+
+  # ④ 작업자 - 드롭다운
+  - type: dropdown
+    id: worker
+    attributes:
+      label: 작업자
+      multiple: true        # 여러 명 선택 가능
+      options:
+        - 이정현
+        - 심승태
+        - 강현구
+    validations:
+      required: true
