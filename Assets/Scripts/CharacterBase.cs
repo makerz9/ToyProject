@@ -1,11 +1,14 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public abstract class CharacterBase : MonoBehaviour
 {
-    protected int id;
-    protected string characterName;
-    protected float maxHp;
-    protected float moveSpeed = 5f;
+    [SerializeField] protected int id;
+    [SerializeField] protected string characterName;
+    [SerializeField] protected float maxHp;
+    [SerializeField] protected float moveSpeed = 5f;
+
+    public float MoveSpeed => moveSpeed;  
 
     protected virtual void OnEnable()
     {
@@ -15,6 +18,13 @@ public abstract class CharacterBase : MonoBehaviour
     protected virtual void OnDisable()
     {
         
+    }
+
+    protected virtual void Init(UnitStat stat)
+    {
+        characterName = stat.name;
+        maxHp = stat.maxHp;
+        moveSpeed = stat.moveSpeed;
     }
 
     public virtual void OnDamaged()
