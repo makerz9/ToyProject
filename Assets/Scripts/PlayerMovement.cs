@@ -16,7 +16,7 @@ public class PlayerMovement : MonoBehaviour
         playerInput = GetComponent<PlayerInput>();
         playerRigidBody = GetComponent<Rigidbody>();
     }
-    
+
     private void Update()
     {
         // playerAnimator.SetFloat(HashMove, playerInput.Move.magnitude);
@@ -24,6 +24,11 @@ public class PlayerMovement : MonoBehaviour
     
     private void FixedUpdate()
     {
+        if(characterPlayer.GameManager.IsModifyMode)
+        {
+            return;
+        }
+
         if(playerInput.Direction != Vector3.zero)
         {
             Vector3 targetDirection = playerInput.Direction;

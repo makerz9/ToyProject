@@ -7,6 +7,14 @@ public abstract class CharacterBase : MonoBehaviour
     protected float maxHp;
     protected float moveSpeed = 5f;
 
+    protected GameManager gameManager;
+
+    private void Start()
+    {
+        GameObject findGo = GameObject.FindGameObjectWithTag("GameController");
+        gameManager = findGo.GetComponent<GameManager>();
+    }
+
     protected virtual void OnEnable()
     {
         
