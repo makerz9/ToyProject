@@ -3,9 +3,9 @@ using UnityEngine;
 public abstract class CharacterBase : MonoBehaviour
 {
     protected int id;
-    protected string name;
+    protected string characterName;
     protected float maxHp;
-    protected float moveSpeed;
+    protected float moveSpeed = 5f;
 
     protected virtual void OnEnable()
     {
@@ -13,6 +13,11 @@ public abstract class CharacterBase : MonoBehaviour
     }
     
     protected virtual void OnDisable()
+    {
+        
+    }
+
+    public virtual void OnDamaged()
     {
         
     }
