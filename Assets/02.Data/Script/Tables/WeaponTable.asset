@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ee0cd3cb59ff7e40b56f6c6b5a63174, type: 3}
+  m_Name: WeaponTable
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponTableSO
+  csv: {fileID: 4900000, guid: 0196038333324864fab99eefed9c50d2, type: 3}
+  rows:
+  - id: 3000
+    name: Gun
+    type: 1
+    damage: 5
+    attackInterval: 1
+  - id: 3001
+    name: Drill
+    type: 0
+    damage: 20
+    attackInterval: 0.5
+  - id: 3002
+    name: Cannon
+    type: 1
+    damage: 10
+    attackInterval: 1
+  - id: 3003
+    name: Laser
+    type: 1
+    damage: 20
+    attackInterval: 2
