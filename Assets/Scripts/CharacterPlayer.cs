@@ -17,13 +17,18 @@ public class CharacterPlayer : CharacterBase
         LoadData();
     }
 
-
+    
 
     void LoadData()
     {
         PlayerStat stat = playerTable.Get(id);
         if (stat == null) return;                      // 못 찾으면 멈춤 (NullReference 방지)
         Init(stat);
+    }
+
+    protected override void Die()
+    {
+        gameObject.SetActive(false);
     }
 
 
