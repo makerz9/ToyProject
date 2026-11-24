@@ -5,17 +5,20 @@ TagManager:
   serializedVersion: 3
   tags:
   - Equipment
+  - FxTemporaire
+  - Obstacle
+  - Obstcales
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - Player
+  - 
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
+  - Player
+  - Enemy
+  - PlayerBullet
+  - EnemyBullet
   - 
   - 
   - 
