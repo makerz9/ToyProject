@@ -39,4 +39,29 @@ public class GameManager : MonoBehaviour
         playerPosition.z += Random.Range(-2, 2);
         itemList.Add(equipmentSpawner.CreateEquipment(playerPosition));
     }
+
+    public void StageChange()
+    {
+        MapItemsClear();
+    }
+
+    public void AddMapItems(GameObject gameObject)
+    {
+        itemList.Add(gameObject);
+    }
+
+    public void RemoveMapItems(GameObject gameObject)
+    {
+        itemList.Remove(gameObject);
+    }
+
+    public void MapItemsClear()
+    {
+        foreach(var item in itemList)
+        {
+            Destroy(item.gameObject);
+        }
+
+        itemList.Clear();
+    }
 }
