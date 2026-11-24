@@ -2,18 +2,20 @@ using UnityEngine;
 
 public class EnemySeeker : CharacterEnemy
 {
-    [SerializeField] private Projectile bulletPrefab;   // EnemyBullet 프리팹
-    [SerializeField] private Transform muzzle;
+    [Header("Ranged Attack")]
+    public GameObject projectilePrefab; // 발사체 프리팹
+    public Transform firePoint;         // 발사 위치
 
     protected override void Attack()
     {
-        //muzzle.LookAt(target.position);
-        muzzle.LookAt(target); //두개가 무슨차이지?
+        if (target == null || projectilePrefab == null) return;
 
-        Projectile p = Instantiate(bulletPrefab, muzzle.position, muzzle.rotation);
-        p.Init(Damage);
+        Vector3 spawnPos = firePoint != null ? firePoint.position : transform.position + Vector3.up;
+        Vector3 direction = (target.position - spawnPos).normalized;
+
+        // 투사체 생성 및 방향 설정
+        GameObject proj = Instantiate(projectilePrefab, spawnPos, Quaternion.LookRotation(direction));
+        
+        // proj.GetComponent<Projectile>()?.Init(damage); // 투사체 스크립트에 데미지 전달
     }
-
-
-
 }

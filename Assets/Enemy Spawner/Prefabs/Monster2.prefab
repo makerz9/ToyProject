@@ -342,6 +342,7 @@ GameObject:
   - component: {fileID: 7094008741388749628}
   - component: {fileID: 2501497239710089050}
   - component: {fileID: 2186367214105904760}
+  - component: {fileID: 6243260971449569128}
   m_Layer: 0
   m_Name: Monster2
   m_TagString: Untagged
@@ -376,7 +377,7 @@ Animator:
   m_GameObject: {fileID: 3151283080493594916}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: f9f21e93a0b2b1140aff62a17afbaea7, type: 2}
+  m_Controller: {fileID: 9100000, guid: 5c3f3849d8b35ad48bf2d988be0d581d, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -395,7 +396,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3151283080493594916}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: adea92db461de6943842657885285ea3, type: 3}
   m_Name: 
@@ -405,8 +406,11 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   traceDistance: 10
-  AttackDistance: 1.5
+  AttackDistance: 3
   moveSpeed: 3.5
+  lastAttackTime: 0.5
+  AttakInterber: 0.5
+  damage: 10
   enemyCollider: {fileID: 2501497239710089050}
   enemyRenderer: {fileID: 6064914729061319895}
   hitClip: {fileID: 0}
@@ -458,6 +462,37 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &6243260971449569128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3151283080493594916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4ebd7e83d1d161498b2bbc30ff8a0bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCrawler
+  id: 2000
+  characterName: 
+  maxHp: 0
+  moveSpeed: 0
+  enemyTable: {fileID: 11400000, guid: 691da75e6819f9f4da8f342b55459115, type: 2}
+  damage: 0
+  attackInterval: 0
+  target: {fileID: 0}
+  targetLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  traceDistance: 10
+  attackDistance: 3
+  enemyCollider: {fileID: 0}
+  hitClip: {fileID: 0}
+  deathClip: {fileID: 0}
+  OnDead:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &4176593694677813135
 GameObject:
   m_ObjectHideFlags: 0

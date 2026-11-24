@@ -31,13 +31,11 @@ public abstract class CharacterBase : MonoBehaviour, IDamageable
         get
         {
             return currentHp;
-
         }
 
-        private set
+        protected set
         {
             currentHp = Mathf.Clamp(value, 0, maxHp);
-            currentHp = value;
             //체력변경값
             //체력변경시 호출 ex.UI 등등
         }

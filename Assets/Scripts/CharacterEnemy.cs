@@ -1,37 +1,113 @@
-using System;
 using UnityEngine;
+using UnityEngine.AI;
+using UnityEngine.Events;
+using UnityEngine.Rendering.UI;
 
 public abstract class CharacterEnemy : CharacterBase
 {
-    public EnemyTableSO enemyTable;
+    public enum States
+    {
+        Idle,
+        Trace,
+        Attack,
+        Die,
+    }
 
-    [SerializeField] private float damage;
+    public EnemyTableSO enemyTable;
+    [SerializeField] protected float damage;
     [SerializeField] private float attackInterval;
 
-    public Transform target;                            // 플레이어
-    [SerializeField] private float attackRange = 10f;
+    public Transform target;
+    public LayerMask targetLayer;
+    public float traceDistance = 10f;
+    public float attackDistance = 3f;
+    protected float lastAttackTime;
 
-    private float attackTimer;
+    public Collider enemyCollider;
+    public AudioClip hitClip;
+    public AudioClip deathClip;
 
-    //추가스탯
-    public float Damage => damage;
-    public float AttackInterval => attackInterval;
+    protected NavMeshAgent agent;
+    protected Animator enemyAnimator;
+    protected AudioSource enemyAudioSource;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    private void Start()
+    public UnityEvent OnDead;
+
+    public static readonly int IdHasTarget = Animator.StringToHash("HasTarget");
+    public static readonly int IdAttack = Animator.StringToHash("Attack");
+    public static readonly int IdDie = Animator.StringToHash("Die");
+
+    private States currentStates;
+    public States CurrentStates
     {
+        get => currentStates;
+        set
+        {
+            currentStates = value;
+            switch (currentStates)
+            {
+                case States.Idle:
+                    enemyAnimator.SetBool(IdHasTarget, false);
+                    agent.isStopped = true;
+                    break;
+                case States.Trace:
+                    enemyAnimator.SetBool(IdHasTarget, true);
+                    agent.isStopped = false;
+                    agent.speed = moveSpeed;
+                    break;
+                case States.Attack:
+                    enemyAnimator.SetBool(IdHasTarget, false);
+                    agent.isStopped = true;
+                    break;
+                case States.Die:
+                    enemyAnimator.SetTrigger(IdDie);
+                    enemyAnimator.SetBool(IdHasTarget, false);
+                    agent.isStopped = true;
+                    if (enemyCollider != null) enemyCollider.enabled = false;
+                    OnDead?.Invoke();
+                    break;
+            }
+        }
+    }
+
+    protected virtual void Awake()
+    {
+        agent = GetComponent<NavMeshAgent>();
+        enemyAnimator = GetComponent<Animator>();
+        enemyAudioSource = GetComponent<AudioSource>();
+    }
+
+    protected override void Start()
+    {
+        base.Start();
         LoadData();
     }
 
-    void OnValidate()
+    protected override void OnEnable()
     {
-        if (enemyTable == null || id == 0) return;
-        LoadData();
+        base.OnEnable();
+        if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 10f, NavMesh.AllAreas))
+        {
+            agent.Warp(hit.position);
+        }
+        if (enemyCollider != null) enemyCollider.enabled = true;
+
+        CurrentHp = MaxHp;
+        CurrentStates = States.Idle;
     }
 
-    // Update is called once per frame
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        if (agent != null && agent.isOnNavMesh)
+        {
+            agent.ResetPath();
+        }
+    }
+
     private void LoadData()
     {
+        if (enemyTable == null || id == 0) return;
         EnemyStat stat = enemyTable.Get(id);
         if (stat == null) return;
         Init(stat);
@@ -40,37 +116,132 @@ public abstract class CharacterEnemy : CharacterBase
     protected override void Init(UnitStat stat)
     {
         base.Init(stat);
-
         EnemyStat e = (EnemyStat)stat;
         damage = e.damage;
         attackInterval = e.attackInterval;
+    }
 
+    private void ModifyMode(bool isModifyMode)
+    {
+        if(agent != null && agent.isOnNavMesh)
+        {
+            if(isModifyMode)
+            {
+                agent.isStopped = true;
+                agent.velocity = Vector3.zero;
+            }
+            else if (currentStates == States.Trace)
+            {
+                agent.isStopped = false;
+            }
+        }
     }
 
     private void Update()
     {
-        if (target == null) return;
-
-        attackTimer += Time.deltaTime;
-
-        float dist = Vector3.Distance(transform.position, target.position);
-        if(dist <= attackRange && attackTimer >= 0)
+        switch (currentStates)
         {
-            attackTimer = 0f;
+            case States.Idle:
+                UpdateIdle();
+                break;
+            case States.Trace:
+                UpdateTrace();
+                break;
+            case States.Attack:
+                UpdateAttack();
+                break;
+            case States.Die:
+                break;
+        }
+    }
+
+    protected virtual void UpdateIdle()
+    {
+        if (target == null) target = FindTarget(traceDistance);
+
+        if (target != null && Vector3.Distance(transform.position, target.position) <= traceDistance)
+        {
+            CurrentStates = States.Trace;
+        }
+    }
+
+    protected virtual void UpdateTrace()
+    {
+        if (target == null || Vector3.Distance(transform.position, target.position) > traceDistance)
+        {
+            target = null;
+            CurrentStates = States.Idle;
+            return;
+        }
+
+        agent.SetDestination(target.position);
+
+        if (Vector3.Distance(transform.position, target.position) <= attackDistance)
+        {
+            CurrentStates = States.Attack;
+        }
+    }
+
+    protected virtual void UpdateAttack()
+    {
+        if (target == null || Vector3.Distance(transform.position, target.position) > attackDistance)
+        {
+            enemyAnimator.SetBool(IdAttack, false);
+            CurrentStates = States.Trace;
+            return;
+        }
+
+        Vector3 dir = (target.position - transform.position).normalized;
+        dir.y = 0;
+        if (dir != Vector3.zero) transform.rotation = Quaternion.LookRotation(dir);
+
+        if (Time.time >= lastAttackTime + attackInterval)
+        {
+            lastAttackTime = Time.time;
+            enemyAnimator.SetBool(IdAttack, true);
             Attack();
         }
     }
 
-    //private void 공격 범위 내로 플레이어가 들어온경우()
-    //{
-    //  Attack();
-    //}
+    protected Transform FindTarget(float radius)
+    {
+        Collider[] colliders = Physics.OverlapSphere(transform.position, radius, targetLayer);
+        Transform closest = null;
+        float closestDistance = float.MaxValue;
 
-    protected abstract void Attack();
+        for (int i = 0; i < colliders.Length; i++)
+        {
+            float distance = Vector3.Distance(transform.position, colliders[i].transform.position);
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                closest = colliders[i].transform;
+            }
+        }
+        return closest;
+    }
+
+    public override void TakeDamage(float damage)
+    {
+        if (currentStates == States.Die) return;
+
+        base.TakeDamage(damage);
+
+        if (currentHp > 0 && enemyAudioSource != null && hitClip != null)
+        {
+            enemyAudioSource.PlayOneShot(hitClip);
+        }
+    }
 
     protected override void Die()
     {
-        gameObject.SetActive(false);
-    }
+        if (currentStates == States.Die) return;
 
+        CurrentStates = States.Die;
+        if (enemyAudioSource != null && deathClip != null)
+        {
+            enemyAudioSource.PlayOneShot(deathClip);
+        }
+    }
+    protected abstract void Attack();
 }

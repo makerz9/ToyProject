@@ -4,7 +4,6 @@ using System.Collections;
 
 public class EnemySpawner : MonoBehaviour
 {
-    public Enemy Enemy;
     public Enemy[] enemyPrefab;
     public Transform[] spawnPoints;
 
@@ -44,14 +43,12 @@ public class EnemySpawner : MonoBehaviour
 
     private Enemy GetPrefabForWave()
     {
-        int maxIndex = Mathf.Min(enemyPrefab.Length, Mathf.Max(1, wave));
-        int randomIndex = Random.Range(0, maxIndex);
+        int randomIndex = Random.Range(0, enemyPrefab.Length);
         return enemyPrefab[randomIndex];
     }
 
     private void CreateEnemy(Enemy targetPrefab)
     {
-
         if (targetPrefab == null) return;
 
         Enemy enemy = PopFromPool(targetPrefab);
@@ -74,7 +71,6 @@ public class EnemySpawner : MonoBehaviour
 
     private Enemy PopFromPool(Enemy targetPrefab)
     {
-        // 풀에서 같은 프리팹 계열(이름이나 태그/원본 기준)의 대기 몬스터를 탐색
         for (int i = enemyPool.Count - 1; i >= 0; i--)
         {
             Enemy candidate = enemyPool[i];
@@ -84,7 +80,6 @@ public class EnemySpawner : MonoBehaviour
                 return candidate;
             }
         }
-
         return null;
     }
 
