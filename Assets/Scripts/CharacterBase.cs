@@ -18,7 +18,6 @@ public abstract class CharacterBase : MonoBehaviour, IDamageable
         get
         {
             return maxHp;
-            
         }
 
         private set

@@ -29,7 +29,6 @@ public class PlayerMovement : MonoBehaviour
             Vector3 targetDirection = playerInput.Direction;
             playerRigidBody.rotation = Quaternion.LookRotation(targetDirection);
         }
-        
         Vector3 delta = playerInput.Move * characterPlayer.MoveSpeed * Time.deltaTime;
         playerRigidBody.MovePosition(playerRigidBody.position + delta);
     }

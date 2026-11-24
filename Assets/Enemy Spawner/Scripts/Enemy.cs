@@ -31,7 +31,7 @@ public class Enemy : MonoBehaviour
     public bool IsDeath { get; private set; }
 
     private NavMeshAgent agent;
-    // private Animator enemyAnimator;
+    private Animator enemyAnimator;
     private AudioSource enemyAudioSource;
     private Status currentStatus;
 
@@ -45,24 +45,25 @@ public class Enemy : MonoBehaviour
         get => currentStatus;
         set
         {
+            currentStatus = value;
             switch (currentStatus)
             {
                 case Status.Idle:
-                    //enemyAnimator.SetBool(IdHasTarget, false);
+                    enemyAnimator.SetBool(IdHasTarget, false);
                     agent.isStopped = true;
                     break;
                 case Status.Trace:
-                    //enemyAnimator.SetBool(IdHasTarget, false);
-                    agent.isStopped = true;
+                    enemyAnimator.SetBool(IdHasTarget, true);
+                    agent.isStopped = false;
                     agent.speed = moveSpeed;
                     break;
                 case Status.Attack:
-                    //enemyAnimator.SetBool(IdHasTarget, false);
+                    enemyAnimator.SetBool(IdHasTarget, false);
                     agent.isStopped = true;
                     break;
                 case Status.Die:
                     IsDeath = true;
-                    //enemyAnimator.SetBool(IdHasTarget, false);
+                    enemyAnimator.SetBool(IdHasTarget, false);
                     agent.isStopped = true;
                     enemyCollider.enabled = false;
                     OnDead?.Invoke();
@@ -92,7 +93,7 @@ public class Enemy : MonoBehaviour
     public void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
-        //enemyAnimator = GetComponent<Animator>();
+        enemyAnimator = GetComponent<Animator>();
         enemyAudioSource = GetComponent<AudioSource>();
     }
 
