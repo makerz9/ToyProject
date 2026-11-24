@@ -1,5 +1,3 @@
-using NUnit.Framework;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Events;
@@ -17,9 +15,11 @@ public class Enemy : MonoBehaviour
     public Transform target;
     public LayerMask targetLayer;
     public float traceDistance = 10f;
-    public float AttackDistance = 1.5f;
+    public float AttackDistance = 3f;
     public float moveSpeed = 3.5f;
-
+    public float lastAttackTime = 0.5f;
+    public float AttakInterber = 0.5f;
+    public float damage = 10f;
 
     public Collider enemyCollider;
     public Renderer enemyRenderer;
@@ -36,6 +36,7 @@ public class Enemy : MonoBehaviour
     private Status currentStatus;
 
     public static readonly int IdHasTarget = Animator.StringToHash("HasTarget");
+    public static readonly int IdAttack = Animator.StringToHash("Attack");
     public static readonly int IdDie = Animator.StringToHash("Die");
 
     public UnityEvent OnDead;
@@ -57,12 +58,13 @@ public class Enemy : MonoBehaviour
                     agent.isStopped = false;
                     agent.speed = moveSpeed;
                     break;
-                case Status.Attack:
+                case Status.Attack:                    
                     enemyAnimator.SetBool(IdHasTarget, false);
                     agent.isStopped = true;
                     break;
                 case Status.Die:
                     IsDeath = true;
+                    enemyAnimator.SetTrigger(IdDie);
                     enemyAnimator.SetBool(IdHasTarget, false);
                     agent.isStopped = true;
                     enemyCollider.enabled = false;
@@ -118,33 +120,37 @@ public class Enemy : MonoBehaviour
 
     private void UpdateAttack()
     {
-        /*if(target == null || Vector3.Distance(transform.position, target.position) > AttackDistance)
-        {
+        if(target == null || Vector3.Distance(transform.position, target.position) > AttackDistance)
+        {            
             CurrentStatus = Status.Trace;
+            enemyAnimator.SetBool(IdAttack, false);
+            return;
+        }
+        else if(target != null && Vector3.Distance(transform.position, target.position) < AttackDistance)
+        {               
+            CurrentStatus = Status.Attack;
+            enemyAnimator.SetBool(IdAttack, true);     
             return;
         }
 
         if (Time.time >= lastAttackTime + AttakInterber)
         {
             lastAttackTime = Time.time;
-            IDamageable damageable = target.GetComponent<IDamageable>();
+            var hitNormal = (transform.position - target.position).normalized;
+            OnDamage(damage, target.position, hitNormal);
+
+            /*IDamageable damageable = target.GetComponent<IDamageable>();
             if(damageable != null)
             {
                 var hitNormal = (transform.position - target.position).normalized;
                 damageable.OnDamage(damage, target.position, hitNormal);
-            }
-        }*/
+            }*/
+        }
     }
 
     private void UpdateTrace()
     {
-        if (target != null && Vector3.Distance(transform.position, target.position) < AttackDistance)
-        {
-            CurrentStatus = Status.Attack;
-            return;
-        }
-
-        if (target == null && Vector3.Distance(transform.position, target.position) > traceDistance)
+        if (target == null || Vector3.Distance(transform.position, target.position) > traceDistance)
         {
             target = null;
             CurrentStatus = Status.Idle;
@@ -152,6 +158,11 @@ public class Enemy : MonoBehaviour
         }
 
         agent.SetDestination(target.position);
+
+        if (Vector3.Distance(transform.position, target.position) < AttackDistance)
+        {
+            CurrentStatus = Status.Attack;
+        }
     }
 
     private void UpdateIdle()
@@ -202,12 +213,13 @@ public class Enemy : MonoBehaviour
         {
             Die();
         }
-
     }
 
     public void Die()
     {
+        if (IsDeath) return;
         CurrentStatus = Status.Die;
+        enemyAnimator.SetTrigger(IdDie);
         enemyAudioSource.PlayOneShot(deathClip);
     }
 

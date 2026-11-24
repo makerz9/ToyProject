@@ -44,14 +44,12 @@ public class EnemySpawner : MonoBehaviour
 
     private Enemy GetPrefabForWave()
     {
-        int maxIndex = Mathf.Min(enemyPrefab.Length, Mathf.Max(1, wave));
         int randomIndex = Random.Range(0, enemyPrefab.Length);
         return enemyPrefab[randomIndex];
     }
 
     private void CreateEnemy(Enemy targetPrefab)
     {
-
         if (targetPrefab == null) return;
 
         Enemy enemy = PopFromPool(targetPrefab);
