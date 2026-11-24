@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8714915722380336647}
   - component: {fileID: 4159456387678109536}
   - component: {fileID: 720767208687917268}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Shocker1.2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -100,7 +100,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5208746475576939701}
   - component: {fileID: 7598271726758739669}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Shocker1
   m_TagString: Equipment
   m_Icon: {fileID: 0}
@@ -156,7 +156,7 @@ GameObject:
   - component: {fileID: 6429532491813769042}
   - component: {fileID: 8866040691641199223}
   - component: {fileID: 7967545930026624144}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Shocker1.1
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -37,7 +37,9 @@ public abstract class CharacterBase : MonoBehaviour, IDamageable
         private set
         {
             currentHp = Mathf.Clamp(value, 0, maxHp);
-            currentHp = value;
+
+            Debug.Log($"{characterName} 남은 HP {currentHp}");
+
             //체력변경값
             //체력변경시 호출 ex.UI 등등
         }
@@ -80,11 +82,12 @@ public abstract class CharacterBase : MonoBehaviour, IDamageable
     {
         if (currentHp <= 0) return;
         CurrentHp -= damage; //    public float CurrentHp => currentHp;
-                             //    
-        Debug.Log($"{characterName} 피격 {damage}, 남은 HP {currentHp}");
+
 
         if (CurrentHp <= 0)
             Die();
+        Debug.Log($"{characterName} 피격 {damage}");
+
     }
 
     protected abstract void Die();
