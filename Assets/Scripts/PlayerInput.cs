@@ -4,12 +4,17 @@ public class PlayerInput : MonoBehaviour
 {
     public static readonly string MoveAxisVertical = "Vertical";
     public static readonly string MoveAxisHorizontal = "Horizontal";
-    public static readonly string FireButton = "Fire1";
+    public static readonly string LeftButton = "Fire1";
 
     [SerializeField] private Camera mainCamera;
     public Vector3 Move { get; private set; } 
     public Vector3 Direction { get; private set; }
-    public bool Fire  { get; private set; }
+    public bool MouseLeft  { get; private set; }
+    private CharacterPlayer characterPlayer;
+    private void Awake()
+    {
+        characterPlayer = GetComponent<CharacterPlayer>();
+    }
 
     private void Update()
     {
@@ -36,13 +41,18 @@ public class PlayerInput : MonoBehaviour
         }
         Move = moveDirection;
 
-        Fire = Input.GetButton(FireButton);
+        MouseLeft = Input.GetButton(LeftButton);
+
+        if(Input.GetKeyDown(KeyCode.Tab))
+        {
+            characterPlayer.GameManager.SetModifyMode(!characterPlayer.GameManager.IsModifyMode);
+        }
     }
 
     private void OnDisable()
     {
         Move = Vector3.zero;
         Direction = Vector3.zero;
-        Fire = false;
+        MouseLeft = false;
     }
 }

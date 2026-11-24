@@ -45,6 +45,14 @@ public abstract class CharacterBase : MonoBehaviour, IDamageable
         }
     }
 
+    protected GameManager gameManager;
+
+    private void Start()
+    {
+        GameObject findGo = GameObject.FindGameObjectWithTag("GameController");
+        gameManager = findGo.GetComponent<GameManager>();
+    }
+
     protected virtual void OnEnable()
     {
         

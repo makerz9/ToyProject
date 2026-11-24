@@ -3,12 +3,14 @@ using UnityEngine;
 
 public class CharacterPlayer : CharacterBase
 {
+    public float MoveSpeed => moveSpeed;
+    public GameManager GameManager => gameManager;
+    
     public PlayerTableSO playerTable;
 
     private void Start()
     {
         LoadData();
-
     }
 
     void OnValidate() //이게뭐지
@@ -16,8 +18,6 @@ public class CharacterPlayer : CharacterBase
         if (playerTable == null || id == 0) return;   // 아직 준비 안 됐으면 패스
         LoadData();
     }
-
-    
 
     void LoadData()
     {
@@ -30,6 +30,4 @@ public class CharacterPlayer : CharacterBase
     {
         gameObject.SetActive(false);
     }
-
-
 }
