@@ -335,7 +335,7 @@ GameObject:
   - component: {fileID: 411106690}
   - component: {fileID: 411106689}
   - component: {fileID: 411106692}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -521,6 +521,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e670d388fda4e3499f05d13d228be61, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterPlayer
+  id: 1000
+  characterName: SpaceShip
+  maxHp: 100
+  moveSpeed: 5
+  playerTable: {fileID: 11400000, guid: b30ed3756cf4c73498b1be409cdc27da, type: 2}
 --- !u!1 &496364467
 GameObject:
   m_ObjectHideFlags: 0
