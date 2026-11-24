@@ -121,6 +121,22 @@ public abstract class CharacterEnemy : CharacterBase
         attackInterval = e.attackInterval;
     }
 
+    private void ModifyMode(bool isModifyMode)
+    {
+        if(agent != null && agent.isOnNavMesh)
+        {
+            if(isModifyMode)
+            {
+                agent.isStopped = true;
+                agent.velocity = Vector3.zero;
+            }
+            else if (currentStates == States.Trace)
+            {
+                agent.isStopped = false;
+            }
+        }
+    }
+
     private void Update()
     {
         switch (currentStates)
