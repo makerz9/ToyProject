@@ -20,7 +20,7 @@ MonoBehaviour:
     damage: 5
     attackInterval: 1
   - id: 3001
-    name: Drill
+    name: Saw
     type: 0
     damage: 20
     attackInterval: 0.5
