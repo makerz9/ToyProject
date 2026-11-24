@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections.Generic;
 
 public abstract class CharacterBase : MonoBehaviour, IDamageable
 {
@@ -9,8 +8,7 @@ public abstract class CharacterBase : MonoBehaviour, IDamageable
     [SerializeField] protected float moveSpeed;
 
     protected float currentHp;
-
-    public float MoveSpeed => moveSpeed;  
+    protected GameManager gameManager;
     public string CharacterName => characterName;  
 
     public float MaxHp
@@ -45,9 +43,7 @@ public abstract class CharacterBase : MonoBehaviour, IDamageable
         }
     }
 
-    protected GameManager gameManager;
-
-    private void Start()
+    protected virtual void Start()
     {
         GameObject findGo = GameObject.FindGameObjectWithTag("GameController");
         gameManager = findGo.GetComponent<GameManager>();

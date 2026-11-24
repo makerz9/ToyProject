@@ -191,7 +191,7 @@ GameObject:
   - component: {fileID: 720403496}
   m_Layer: 0
   m_Name: Cube
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -318,6 +318,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e670d388fda4e3499f05d13d228be61, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterPlayer
+  id: 1000
+  characterName: SpaceShip
+  maxHp: 100
+  moveSpeed: 5
+  playerTable: {fileID: 11400000, guid: b30ed3756cf4c73498b1be409cdc27da, type: 2}
 --- !u!54 &720403494
 Rigidbody:
   m_ObjectHideFlags: 0

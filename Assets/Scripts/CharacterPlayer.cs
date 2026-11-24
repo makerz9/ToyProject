@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class CharacterPlayer : CharacterBase
@@ -8,8 +7,9 @@ public class CharacterPlayer : CharacterBase
     
     public PlayerTableSO playerTable;
 
-    private void Start()
+    protected override void Start()
     {
+        base.Start();
         LoadData();
     }
 
