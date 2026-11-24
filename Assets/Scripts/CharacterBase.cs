@@ -9,7 +9,7 @@ public abstract class CharacterBase : MonoBehaviour, IDamageable
 
     protected float currentHp;
     protected GameManager gameManager;
-    public string CharacterName => characterName;  
+    public string CharacterName => characterName;
 
     public float MaxHp
     {

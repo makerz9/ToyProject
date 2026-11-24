@@ -130,7 +130,7 @@ MonoBehaviour:
   target: {fileID: 0}
   targetLayer:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 0
   traceDistance: 10
   AttackDistance: 1.5
   moveSpeed: 3.5
