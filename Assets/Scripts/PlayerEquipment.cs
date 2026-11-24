@@ -32,6 +32,7 @@ public class PlayerEquipment : MonoBehaviour
     {
         playerInput = GetComponent<PlayerInput>();
         characterPlayer = GetComponent<CharacterPlayer>();
+        // gameManager = get
 
         // 임시장착
         //transform.localScale = equipmentPrefabs[0].transform.localScale;
@@ -250,9 +251,19 @@ public class PlayerEquipment : MonoBehaviour
 
         if (targetPoint == null)
         {
+            // RestoreEquipment();
             selectedObject.transform.SetParent(null, false);
 
             selectedObject.transform.localPosition = dragPosition;
+            characterPlayer.GameManager.AddMapItems(selectedObject);
+
+            for (int i = 0; i < equipments.Length; i++)
+            {
+                if (equipments[i] == selectedObject)
+                {
+                    equipments[i] = null;
+                }
+            }
 
             ClearSelection();
             return;
@@ -291,6 +302,7 @@ public class PlayerEquipment : MonoBehaviour
         selectedObject.transform.localRotation = Quaternion.identity;
 
         equipments[targetIndex] = selectedObject;
+        characterPlayer.GameManager.RemoveMapItems(selectedObject);
 
         ClearSelection();
     }
