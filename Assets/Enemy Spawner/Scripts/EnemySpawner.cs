@@ -1,7 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;// 유니티 안에 있는 여러개의 배열을 다루는 시스템.
 using System.Collections;
-using Unity.VisualScripting;
 
 public class EnemySpawner : MonoBehaviour
 {

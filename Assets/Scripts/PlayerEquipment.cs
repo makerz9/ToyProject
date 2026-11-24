@@ -12,7 +12,7 @@ public class PlayerEquipment : MonoBehaviour
     [SerializeField] private Camera mainCamera;
     [SerializeField] private GameObject[] equipmentPoints;
     [SerializeField] private GameObject[] equipmentPrefabs;
-    [SerializeField] private GameObject[] equipments;
+    [SerializeField] private GameObject[] equipments = new GameObject[4];
     private PlayerInput playerInput;
     private CharacterPlayer characterPlayer;
     private EquipmentModifyState state = EquipmentModifyState.None;
@@ -35,6 +35,7 @@ public class PlayerEquipment : MonoBehaviour
 
         // 임시장착
         equipments[0] = Instantiate(equipmentPrefabs[0], equipmentPoints[0].transform);
+        equipments[1] = Instantiate(equipmentPrefabs[1], equipmentPoints[1].transform);
     }
 
     private void Update()

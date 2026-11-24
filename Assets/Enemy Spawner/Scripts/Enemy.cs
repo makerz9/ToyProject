@@ -1,5 +1,3 @@
-using NUnit.Framework;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Events;
@@ -150,7 +148,7 @@ public class Enemy : MonoBehaviour
             CurrentStatus = Status.Idle;
             return;
         }
-
+        
         agent.SetDestination(target.position);
     }
 
@@ -169,7 +167,7 @@ public class Enemy : MonoBehaviour
     private Transform FindTarget(float radius)
     {
         Collider[] colliders = Physics.OverlapSphere(transform.position, radius, targetLayer);
-
+        
         Transform closet = null;
         float closetDistance = float.MaxValue;
 
