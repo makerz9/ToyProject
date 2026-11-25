@@ -16,7 +16,7 @@ MonoBehaviour:
   rows:
   - id: 2000
     name: Crawler
-    maxHp: 50
+    maxHp: 40
     moveSpeed: 6
     damage: 5
     attackInterval: 1

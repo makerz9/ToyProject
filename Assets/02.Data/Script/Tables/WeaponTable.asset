@@ -17,17 +17,17 @@ MonoBehaviour:
   - id: 3000
     name: Gun
     type: 1
-    damage: 5
+    damage: 10
     attackInterval: 1
   - id: 3001
     name: Saw
     type: 0
-    damage: 20
-    attackInterval: 0.5
+    damage: 30
+    attackInterval: 0.25
   - id: 3002
     name: Cannon
     type: 1
-    damage: 10
+    damage: 30
     attackInterval: 1
   - id: 3003
     name: Laser

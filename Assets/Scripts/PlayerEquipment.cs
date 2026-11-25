@@ -13,6 +13,7 @@ public class PlayerEquipment : MonoBehaviour
     [SerializeField] private GameObject[] equipmentPoints;
     [SerializeField] private GameObject[] equipmentPrefabs;
     [SerializeField] private GameObject[] equipments = new GameObject[4];
+    [SerializeField] private GameObject[] inventory = new GameObject[2];
     public GameObject[] Equipments => equipments;
     private PlayerInput playerInput;
     private CharacterPlayer characterPlayer;
@@ -33,7 +34,6 @@ public class PlayerEquipment : MonoBehaviour
     {
         playerInput = GetComponent<PlayerInput>();
         characterPlayer = GetComponent<CharacterPlayer>();
-        // gameManager = get
 
         // 임시장착
         //transform.localScale = equipmentPrefabs[0].transform.localScale;
