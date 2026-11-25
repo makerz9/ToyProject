@@ -4,6 +4,7 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     public bool IsModifyMode { get; private set; }
+    [SerializeField] private UIManager uiManager;
     private EquipmentSpawner equipmentSpawner;
     private Transform playerTransform;  // 플레이어 주면 아이템 생성을 위한 임시변수.
 
@@ -30,6 +31,10 @@ public class GameManager : MonoBehaviour
     public void SetModifyMode(bool modifyMode)
     {
         IsModifyMode = modifyMode;
+        if(uiManager != null)
+        {
+            uiManager.SetModifyActive(IsModifyMode);
+        }
     }
 
     public void StageClear()
