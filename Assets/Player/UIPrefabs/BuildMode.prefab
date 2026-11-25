@@ -304,6 +304,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Inventory1
       objectReference: {fileID: 0}
+    - target: {fileID: 2051854456041319452, guid: bf3a943f3e376f747b1e9ba5be04b0a3, type: 3}
+      propertyPath: m_TagString
+      value: Inventory
+      objectReference: {fileID: 0}
+    - target: {fileID: 2463976787162479974, guid: bf3a943f3e376f747b1e9ba5be04b0a3, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7618173218585841763, guid: bf3a943f3e376f747b1e9ba5be04b0a3, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -366,7 +374,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7618173218585841763, guid: bf3a943f3e376f747b1e9ba5be04b0a3, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -702
+      value: -715
       objectReference: {fileID: 0}
     - target: {fileID: 7618173218585841763, guid: bf3a943f3e376f747b1e9ba5be04b0a3, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -576,6 +584,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Inventory2
       objectReference: {fileID: 0}
+    - target: {fileID: 2051854456041319452, guid: bf3a943f3e376f747b1e9ba5be04b0a3, type: 3}
+      propertyPath: m_TagString
+      value: Inventory
+      objectReference: {fileID: 0}
+    - target: {fileID: 2463976787162479974, guid: bf3a943f3e376f747b1e9ba5be04b0a3, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7618173218585841763, guid: bf3a943f3e376f747b1e9ba5be04b0a3, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -638,7 +654,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7618173218585841763, guid: bf3a943f3e376f747b1e9ba5be04b0a3, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -702
+      value: -715
       objectReference: {fileID: 0}
     - target: {fileID: 7618173218585841763, guid: bf3a943f3e376f747b1e9ba5be04b0a3, type: 3}
       propertyPath: m_AnchoredPosition.y
