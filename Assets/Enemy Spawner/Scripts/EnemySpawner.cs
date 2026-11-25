@@ -4,15 +4,15 @@ using System.Collections;
 
 public class EnemySpawner : MonoBehaviour
 {
-    public Enemy[] enemyPrefab;
+    public CharacterEnemy[] enemyPrefab;
     public Transform[] spawnPoints;
 
     public float spawnInterval = 1.5f;    // 스폰 주기
 
     public float returnDelay = 2f;  // 사망 후 풀로 돌아가는 대기 시간
 
-    private readonly List<Enemy> enemies = new List<Enemy>();
-    private readonly List<Enemy> enemyPool = new List<Enemy>();
+    private readonly List<CharacterEnemy> enemies = new List<CharacterEnemy>();
+    private readonly List<CharacterEnemy> enemyPool = new List<CharacterEnemy>();
     private int wave = 0;
 
     private void Update()
@@ -35,23 +35,23 @@ public class EnemySpawner : MonoBehaviour
         int count = Mathf.RoundToInt(wave * 10f);
         for (int i = 0; i < count; i++)
         {
-            Enemy chosenPrefab = GetPrefabForWave();
+            CharacterEnemy chosenPrefab = GetPrefabForWave();
             CreateEnemy(chosenPrefab);
         }
         // uiManager.SetwaveTaxt(wave, zombies.Count);
     }
 
-    private Enemy GetPrefabForWave()
+    private CharacterEnemy GetPrefabForWave()
     {
         int randomIndex = Random.Range(0, enemyPrefab.Length);
         return enemyPrefab[randomIndex];
     }
 
-    private void CreateEnemy(Enemy targetPrefab)
+    private void CreateEnemy(CharacterEnemy targetPrefab)
     {
         if (targetPrefab == null) return;
 
-        Enemy enemy = PopFromPool(targetPrefab);
+        CharacterEnemy enemy = PopFromPool(targetPrefab);
 
         if (enemy == null)
         {
@@ -69,11 +69,11 @@ public class EnemySpawner : MonoBehaviour
         }
     }
 
-    private Enemy PopFromPool(Enemy targetPrefab)
+    private CharacterEnemy PopFromPool(CharacterEnemy targetPrefab)
     {
         for (int i = enemyPool.Count - 1; i >= 0; i--)
         {
-            Enemy candidate = enemyPool[i];
+            CharacterEnemy candidate = enemyPool[i];
             if (candidate != null && candidate.name.StartsWith(targetPrefab.name))
             {
                 enemyPool.RemoveAt(i);
@@ -83,7 +83,7 @@ public class EnemySpawner : MonoBehaviour
         return null;
     }
 
-    private void HandleEnemyDead(Enemy enemy)
+    private void HandleEnemyDead(CharacterEnemy enemy)
     {
         if (enemy == null) return;
 
@@ -91,7 +91,7 @@ public class EnemySpawner : MonoBehaviour
         StartCoroutine(CoReturnToPoolEnemy(enemy));
     }
 
-    private IEnumerator CoReturnToPoolEnemy(Enemy enemy)
+    private IEnumerator CoReturnToPoolEnemy(CharacterEnemy enemy)
     {
         yield return new WaitForSeconds(returnDelay);
         if (enemy != null)

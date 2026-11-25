@@ -233,7 +233,7 @@ public abstract class CharacterEnemy : CharacterBase
         }
     }
 
-    protected override void Die()
+    public override void Die()
     {
         if (currentStates == States.Die) return;
 
