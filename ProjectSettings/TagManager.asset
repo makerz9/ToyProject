@@ -9,6 +9,7 @@ TagManager:
   - Obstacle
   - Obstcales
   - Inventory
+  - ItemSlot
   layers:
   - Default
   - TransparentFX
@@ -20,7 +21,7 @@ TagManager:
   - Enemy
   - PlayerBullet
   - EnemyBullet
-  - 
+  - InventoryPreview
   - 
   - 
   - 

@@ -101,6 +101,7 @@ GameObject:
   - component: {fileID: 5208746475576939701}
   - component: {fileID: 7598271726758739669}
   - component: {fileID: 1624231959826085449}
+  - component: {fileID: -8788625897933229765}
   m_Layer: 6
   m_Name: WeaponLaser
   m_TagString: Equipment
@@ -117,7 +118,7 @@ Transform:
   m_GameObject: {fileID: 2143050343510942991}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.0380545, y: 0.008022382, z: -0.29746744}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -175,6 +176,19 @@ MonoBehaviour:
   effectLifeTime: 2
   hitEffectPrefab: {fileID: 8713368044262814423, guid: b261ecba88ad9b9499cc4f8adb698efc, type: 3}
   hitEffectLifeTime: 1
+--- !u!114 &-8788625897933229765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2143050343510942991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 857b30373249d684aaf265139f73a552, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentPreviewInfo
+  previewPrefab: {fileID: 2143050343510942991, guid: 5c6d2800a5936da44aa8e299706db7df, type: 3}
 --- !u!1 &7551239225901808400
 GameObject:
   m_ObjectHideFlags: 0
