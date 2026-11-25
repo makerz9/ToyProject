@@ -10,6 +10,8 @@ public class WeaponLaser : WeaponBase
     [SerializeField] private GameObject beamEffectPrefab;   // 에셋 이펙트 프리팹
     [SerializeField] private float effectLifeTime = 1f;      // 이펙트 유지 시간
 
+    [SerializeField] private GameObject hitEffectPrefab;
+    [SerializeField] private float hitEffectLifeTime = 1f;
     protected override void Fire()
     {
         //throw new System.NotImplementedException();
@@ -25,6 +27,8 @@ public class WeaponLaser : WeaponBase
         {
             if (hit.collider.TryGetComponent(out IDamageable target)) //!@#
                 target.TakeDamage(weaponDamage);
+
+            SpawnHitEffect(hit);
         }
 
         GameObject fx = Instantiate(beamEffectPrefab, muzzle.position, muzzle.rotation);
@@ -35,6 +39,21 @@ public class WeaponLaser : WeaponBase
         Debug.DrawRay(muzzle.position, muzzle.forward * range, Color.red, 0.5f);
 
 
+    }
+
+    private void SpawnHitEffect(RaycastHit hit)
+    {
+        if (hitEffectPrefab == null) return;
+
+        Vector3 point = hit.point;
+        // 처음부터 겹쳐 있던 적은 point가 (0,0,0)으로 나와서 따로 처리
+        if (hit.distance == 0f)
+            point = hit.collider.ClosestPoint(muzzle.position);
+
+        Quaternion rot = Quaternion.LookRotation(-muzzle.forward);   // 레이저 반대 방향으로 튐
+
+        GameObject fx = Instantiate(hitEffectPrefab, point, rot);
+        Destroy(fx, hitEffectLifeTime);
     }
 
     private void OnDrawGizmosSelected()

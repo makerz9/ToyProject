@@ -17,6 +17,9 @@ public class WeaponSaw : WeaponBase
 
     private Vector3 bladeBaseScale;
 
+    [SerializeField] private GameObject hitEffectPrefab;
+    [SerializeField] private float hitEffectLifeTime = 1f;
+
     private void Awake()
     {
         bladeBaseScale = blade.localScale;                    // 원래 크기 기억
@@ -31,6 +34,8 @@ public class WeaponSaw : WeaponBase
         {
             if (hit.TryGetComponent(out IDamageable target))
                 target.TakeDamage(weaponDamage);
+
+            SpawnHitEffect(hit);
         }
 
 
@@ -51,6 +56,21 @@ public class WeaponSaw : WeaponBase
             blade.localScale = bladeBaseScale;
         }
             
+    }
+
+    private void SpawnHitEffect(Collider other)
+    {
+        Debug.Log($"[{name}] 이펙트 시도 / 프리팹: {(hitEffectPrefab == null ? "없음" : hitEffectPrefab.name)}");
+        if (hitEffectPrefab == null) return;
+
+        Vector3 hitPoint = other.ClosestPoint(HitCenter);                    //!@# 톱날 중심에서 가장 가까운 적 표면
+        Vector3 dir = (hitPoint - HitCenter).normalized;              //!@# 중심 → 맞은 자리 방향
+
+        // 중심이 적 안에 들어가 있으면 방향이 0이 됨 → 톱 앞쪽으로 대신
+        if (dir == Vector3.zero) dir = transform.forward;
+
+        GameObject fx = Instantiate(hitEffectPrefab, hitPoint, Quaternion.LookRotation(dir)); //!@#
+        Destroy(fx, hitEffectLifeTime);
     }
 
     private void OnDrawGizmosSelected()

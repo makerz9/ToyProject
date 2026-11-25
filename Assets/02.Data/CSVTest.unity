@@ -448,7 +448,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2884298786080765213, guid: e03423acdd3ac82468bac892dd2a6298, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3879205318263590734, guid: e03423acdd3ac82468bac892dd2a6298, type: 3}
       propertyPath: m_LocalPosition.x
@@ -522,7 +522,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3151283080493594916, guid: 30ee0516502d18c4eb7d3c0c00c86481, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7094008741388749628, guid: 30ee0516502d18c4eb7d3c0c00c86481, type: 3}
       propertyPath: targetLayer.m_Bits
@@ -1112,6 +1112,8 @@ MonoBehaviour:
   characterName: Seeker
   maxHp: 20
   moveSpeed: 4
+  dieEffect: {fileID: 0}
+  dieEffectLifeTime: 2
   enemyTable: {fileID: 11400000, guid: 691da75e6819f9f4da8f342b55459115, type: 2}
   damage: 10
   attackInterval: 2
@@ -1258,6 +1260,8 @@ MonoBehaviour:
   characterName: Crawler
   maxHp: 50
   moveSpeed: 6
+  dieEffect: {fileID: 0}
+  dieEffectLifeTime: 2
   enemyTable: {fileID: 11400000, guid: 691da75e6819f9f4da8f342b55459115, type: 2}
   damage: 5
   attackInterval: 1

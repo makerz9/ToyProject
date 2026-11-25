@@ -6081,6 +6081,8 @@ MonoBehaviour:
   characterName: SpaceShip
   maxHp: 100
   moveSpeed: 5
+  dieEffect: {fileID: 7947608225295367139, guid: 52b15ff83d0ed97429f481cb90201caa, type: 3}
+  dieEffectLifeTime: 10
   playerTable: {fileID: 11400000, guid: b30ed3756cf4c73498b1be409cdc27da, type: 2}
 --- !u!114 &8774653643420249680
 MonoBehaviour:
