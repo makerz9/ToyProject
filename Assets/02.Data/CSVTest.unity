@@ -220,6 +220,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9916aa42c565d043902c0c49b611d23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  uiManager: {fileID: 0}
 --- !u!1001 &395621422
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -447,7 +448,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2884298786080765213, guid: e03423acdd3ac82468bac892dd2a6298, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3879205318263590734, guid: e03423acdd3ac82468bac892dd2a6298, type: 3}
       propertyPath: m_LocalPosition.x
@@ -521,7 +522,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3151283080493594916, guid: 30ee0516502d18c4eb7d3c0c00c86481, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7094008741388749628, guid: 30ee0516502d18c4eb7d3c0c00c86481, type: 3}
       propertyPath: targetLayer.m_Bits
@@ -618,6 +619,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
   hpBar: {fileID: 934833897}
   hpText: {fileID: 1600573948}
+  uiModifyMode: {fileID: 0}
 --- !u!1001 &1599222712
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1328,10 +1330,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1883869621000717874, guid: 52151c4dd8f9bed4e934a4501e380ddc, type: 3}
-      propertyPath: m_Constraints
-      value: 4
-      objectReference: {fileID: 0}
     - target: {fileID: 2808348908724646665, guid: 52151c4dd8f9bed4e934a4501e380ddc, type: 3}
       propertyPath: m_Name
       value: Player
@@ -1340,10 +1338,6 @@ PrefabInstance:
       propertyPath: mainCamera
       value: 
       objectReference: {fileID: 549853234}
-    - target: {fileID: 3834626922432348850, guid: 52151c4dd8f9bed4e934a4501e380ddc, type: 3}
-      propertyPath: 'equipmentPrefabs.Array.data[0]'
-      value: 
-      objectReference: {fileID: 6840700517344034449, guid: 6cc66f0e5e8f7b7458847297c59c3bc1, type: 3}
     - target: {fileID: 7308528232458585163, guid: 52151c4dd8f9bed4e934a4501e380ddc, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

@@ -7,6 +7,7 @@ public class Projectile : MonoBehaviour
 
     [SerializeField] private float damage;
 
+    [SerializeField] private TrailRenderer trail;
     public void Init(float damage)
     {
         this.damage = damage;
@@ -27,5 +28,13 @@ public class Projectile : MonoBehaviour
         if (other.TryGetComponent(out IDamageable target))
             target.TakeDamage(damage);
         Destroy(gameObject);
+    }
+
+    //트레일 이펙트 바로 사라져서어색함방지
+    private void DetachTrail()
+    {
+        if (trail == null) return;
+        trail.transform.SetParent(null);           // 총알에서 떼어내기
+        Destroy(trail.gameObject, trail.time);      // 꼬리 길이만큼 기다렸다 삭제
     }
 }
