@@ -63,7 +63,7 @@ public abstract class WeaponBase : MonoBehaviour
 
     public void TryFire()
     {
-        Debug.Log($"{weaponName} TryFire / 쿨타임 {cooldown}");
+        //Debug.Log($"{weaponName} TryFire / 쿨타임 {cooldown}");
         if (cooldown > 0f) return;
         cooldown = weaponAttackInterval;
         Fire();
