@@ -6,11 +6,11 @@ using TMPro;
 
 public class UIManager : MonoBehaviour
 {
-
     public static UIManager Instance { get; private set; }
 
     [SerializeField] private Image hpBar;
     [SerializeField] private TMP_Text hpText;
+    [SerializeField] private GameObject uiModifyMode;
 
     private void Awake()
     {
@@ -26,5 +26,10 @@ public class UIManager : MonoBehaviour
     {
         hpText.text = $"{current}/{max}";
         hpBar.fillAmount = current / max;
+    }
+
+    public void SetModifyActive(bool active)
+    {
+        uiModifyMode.SetActive(active);
     }
 }
