@@ -22,7 +22,7 @@ MonoBehaviour:
   - id: 3001
     name: Saw
     type: 0
-    damage: 20
+    damage: 30
     attackInterval: 0.25
   - id: 3002
     name: Cannon
