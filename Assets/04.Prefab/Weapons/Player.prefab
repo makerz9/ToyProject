@@ -6176,15 +6176,20 @@ MonoBehaviour:
   - {fileID: 2122893794501474563}
   - {fileID: 4692703284655431160}
   equipmentPrefabs:
+  - {fileID: 4875841696388592165, guid: ac447c05af1f7dd47abdcb0f2bde1fcf, type: 3}
   - {fileID: 6840700517344034449, guid: 6cc66f0e5e8f7b7458847297c59c3bc1, type: 3}
+  - {fileID: 2143050343510942991, guid: 14b4c87601f97774b8259a8d02008516, type: 3}
+  - {fileID: 436322515040058559, guid: 4b5c7e73402af51499a2b319d6f3088c, type: 3}
   equipments:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  inventory:
-  - {fileID: 0}
-  - {fileID: 0}
+  equipmentStorage: {fileID: 0}
+  inventoryDragHeight: 1
+  snapPadding: 0.1
+  snapReleasePadding: 0.2
+  allowMapDrop: 1
 --- !u!114 &4075038413118772714
 MonoBehaviour:
   m_ObjectHideFlags: 0

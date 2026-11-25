@@ -11,6 +11,11 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TMP_Text hpText;
     [SerializeField] private GameObject uiModifyMode;
 
+    [SerializeField] private Inventory3DSlot[] inventorySlots;
+    [SerializeField] private RectTransform[] inventoryAreas;
+
+    public Inventory3DSlot[] InventorySlots => inventorySlots;
+
     private void Awake()
     {
         if(Instance != null && Instance != this)
@@ -32,15 +37,38 @@ public class UIManager : MonoBehaviour
         uiModifyMode.SetActive(active);
     }
 
-    public GameObject[] GetInventorySlots()
+    public Inventory3DSlot GetInventorySlot(Vector2 mousePosition)
     {
-        if(uiModifyMode == null)
+        foreach (Inventory3DSlot slot in inventorySlots)
         {
-            Debug.LogError("uiModifyMode is Null");
-            return null;
+            if (slot.Contains(mousePosition))
+            {
+                return slot;
+            }
         }
 
-        GameObject[] inventorySlots = GameObject.FindGameObjectsWithTag("Inventory");
-        return inventorySlots;
+        return null;
+    }
+
+    public bool IsPointerOverInventory(Vector2 mousePosition)
+    {
+        foreach (RectTransform inventoryArea in inventoryAreas)
+        {
+            Canvas canvas = inventoryArea.GetComponentInParent<Canvas>();
+
+            Camera uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay
+                ? null
+                : canvas.worldCamera;
+
+            if (RectTransformUtility.RectangleContainsScreenPoint(
+                inventoryArea,
+                mousePosition,
+                uiCamera))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

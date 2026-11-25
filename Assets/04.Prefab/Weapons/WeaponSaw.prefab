@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1472860871183214194}
   - component: {fileID: -8838881855670560775}
   - component: {fileID: 7884841345400549634}
+  - component: {fileID: 8994178480433323829}
   m_Layer: 6
   m_Name: WeaponSaw
   m_TagString: Equipment
@@ -84,6 +85,19 @@ MonoBehaviour:
   pulseSpeed: 0.5
   hitEffectPrefab: {fileID: 8128722452544886355, guid: 5f9a26118c9fb8d41b499d7df8e1a44f, type: 3}
   hitEffectLifeTime: 0.5
+--- !u!114 &8994178480433323829
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 436322515040058559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 857b30373249d684aaf265139f73a552, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentPreviewInfo
+  previewPrefab: {fileID: 436322515040058559, guid: b768f408f65caf94abdde3a006ab80c3, type: 3}
 --- !u!1 &1951841370669465967
 GameObject:
   m_ObjectHideFlags: 0

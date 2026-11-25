@@ -13,22 +13,32 @@ public class PlayerEquipment : MonoBehaviour
     [SerializeField] private GameObject[] equipmentPoints;
     [SerializeField] private GameObject[] equipmentPrefabs;
     [SerializeField] private GameObject[] equipments = new GameObject[4];
+    [SerializeField] private Transform equipmentStorage;
+
+    [SerializeField] private float inventoryDragHeight = 1f;
+    [SerializeField] private float snapPadding = 0.1f;
+    [SerializeField] private float snapReleasePadding = 0.2f;
+    [SerializeField] private bool allowMapDrop = true;
+
     public GameObject[] Equipments => equipments;
     private PlayerInput playerInput;
     private CharacterPlayer characterPlayer;
-    private GameObject[] inventorySlots;
     private EquipmentModifyState state = EquipmentModifyState.None;
 
     private GameObject selectedObject;
     private GameObject currentEquipmentPoint;
+    private Inventory3DSlot sourceInventorySlot;
 
     private Transform originalParent;
     private Vector3 originalLocalPosition;
     private Quaternion originalLocalRotation;
     private Vector3 originalLocalScale;
+
+    private Quaternion dragRotation;
+    private Vector3 dragScale;
     private Vector3 dragOffset;
     private float dragHeight;
-    private float inventoryHeight;
+
     private bool previousMouseLeft;
 
     private void Start()
@@ -36,13 +46,15 @@ public class PlayerEquipment : MonoBehaviour
         playerInput = GetComponent<PlayerInput>();
         characterPlayer = GetComponent<CharacterPlayer>();
 
+        if (mainCamera == null)
+        {
+            mainCamera = Camera.main;
+        }
+
         // 임시장착
         //transform.localScale = equipmentPrefabs[0].transform.localScale;
         equipments[0] = Instantiate(equipmentPrefabs[0], equipmentPoints[0].transform);
         //equipments[1] = Instantiate(equipmentPrefabs[1], equipmentPoints[1].transform);
-
-        inventorySlots = UIManager.Instance.GetInventorySlots();
-        inventoryHeight = inventorySlots[0].transform.position.y;
     }
 
     private void Update()
@@ -94,34 +106,70 @@ public class PlayerEquipment : MonoBehaviour
 
     private void SelectEquipment()
     {
+        Vector2 mousePosition = Input.mousePosition;
+
+        Inventory3DSlot slot = UIManager.Instance.GetInventorySlot(mousePosition);
+
+        if (slot != null)
+        {
+            if (!slot.IsEmpty)
+            {
+                SelectInventoryEquipment(slot);
+            }
+
+            return;
+        }
+
+        if (UIManager.Instance.IsPointerOverInventory(mousePosition))
+        {
+            return;
+        }
+        
         Ray ray = mainCamera.ScreenPointToRay(Input.mousePosition);
 
-        if (!Physics.Raycast(ray, out RaycastHit hit))
+        RaycastHit[] hits = Physics.RaycastAll(
+            ray,
+            Mathf.Infinity,
+            ~0,
+            QueryTriggerInteraction.Collide
+        );
+
+        GameObject equipment = null;
+        float nearestDistance = float.MaxValue;
+
+        foreach (RaycastHit hit in hits)
+        {
+            if (!hit.collider.CompareTag("Equipment"))
+            {
+                continue;
+            }
+
+            if (hit.distance < nearestDistance)
+            {
+                nearestDistance = hit.distance;
+                equipment = hit.collider.gameObject;
+            }
+        }
+
+        if (equipment == null)
         {
             return;
         }
 
-        if (!hit.collider.CompareTag("Equipment"))
-        {
-            return;
-        }
+        selectedObject = equipment;
 
-        selectedObject = hit.collider.gameObject;
+        SaveOriginalTransform();
 
-        originalParent = selectedObject.transform.parent;
-        originalLocalPosition = selectedObject.transform.localPosition;
-        originalLocalRotation = selectedObject.transform.localRotation;
-        originalLocalScale = selectedObject.transform.localScale;
+        sourceInventorySlot = null;
 
         dragHeight = selectedObject.transform.position.y;
-        // dragHeight = transform.position.y;
+        dragRotation = selectedObject.transform.rotation;
 
         Plane plane = new Plane(Vector3.up, new Vector3(0f, dragHeight, 0f));
 
         if (plane.Raycast(ray, out float distance))
         {
             dragOffset = selectedObject.transform.position - ray.GetPoint(distance);
-            // dragOffset = transform.position - ray.GetPoint(distance);
         }
         else
         {
@@ -130,8 +178,52 @@ public class PlayerEquipment : MonoBehaviour
 
         selectedObject.transform.SetParent(null, true);
 
+        dragRotation = selectedObject.transform.rotation;
+        dragScale = selectedObject.transform.lossyScale;
+
         currentEquipmentPoint = null;
         state = EquipmentModifyState.Drag;
+    }
+
+    private void SelectInventoryEquipment(Inventory3DSlot slot)
+    {
+        selectedObject = slot.StoredEquipment;
+
+        if (selectedObject == null)
+        {
+            return;
+        }
+
+        SaveOriginalTransform();
+
+        sourceInventorySlot = slot;
+
+        slot.Take();
+
+        selectedObject.transform.SetParent(null, true);
+        selectedObject.SetActive(true);
+
+        dragHeight = inventoryDragHeight;
+        dragOffset = Vector3.zero;
+
+        dragRotation = selectedObject.transform.rotation;
+        dragScale = selectedObject.transform.lossyScale;
+
+        if (TryGetDragPosition(out Vector3 position))
+        {
+            selectedObject.transform.position = position;
+        }
+
+        currentEquipmentPoint = null;
+        state = EquipmentModifyState.Drag;
+    }
+
+    private void SaveOriginalTransform()
+    {
+        originalParent = selectedObject.transform.parent;
+        originalLocalPosition = selectedObject.transform.localPosition;
+        originalLocalRotation = selectedObject.transform.localRotation;
+        originalLocalScale = selectedObject.transform.localScale;
     }
 
     private bool TryGetDragPosition(out Vector3 position)
@@ -157,6 +249,15 @@ public class PlayerEquipment : MonoBehaviour
             return;
         }
 
+        if (UIManager.Instance.IsPointerOverInventory(Input.mousePosition))
+        {
+            currentEquipmentPoint = null;
+
+            selectedObject.transform.SetPositionAndRotation(dragPosition, dragRotation);
+
+            return;
+        }
+
         currentEquipmentPoint = FindEquipmentPoint(dragPosition);
 
         if (currentEquipmentPoint != null)
@@ -168,7 +269,7 @@ public class PlayerEquipment : MonoBehaviour
         }
         else
         {
-            selectedObject.transform.position = dragPosition;
+            selectedObject.transform.SetPositionAndRotation(dragPosition, dragRotation);
         }
     }
 
@@ -181,127 +282,196 @@ public class PlayerEquipment : MonoBehaviour
             return null;
         }
 
-        Vector3 scale = selectedObject.transform.lossyScale;
-
-        Vector3 center = dragPosition + selectedObject.transform.rotation * Vector3.Scale(box.center, scale);
-
+        Vector3 center = dragPosition + dragRotation * Vector3.Scale(box.center, dragScale);
+        
         Vector3 halfExtents = Vector3.Scale(
             box.size * 0.5f,
-            new Vector3(Mathf.Abs(scale.x), Mathf.Abs(scale.y), Mathf.Abs(scale.z))
+            new Vector3(Mathf.Abs(dragScale.x), Mathf.Abs(dragScale.y), Mathf.Abs(dragScale.z))
         );
 
-        Collider[] overlaps = Physics.OverlapBox(
-            center,
-            halfExtents,
-            selectedObject.transform.rotation,
-            ~0,
-            QueryTriggerInteraction.Collide
-        );
+        if (currentEquipmentPoint != null)
+        {
+            int currentIndex = System.Array.IndexOf(
+                equipmentPoints,
+                currentEquipmentPoint
+            );
+
+            if (IsPointAvailable(currentIndex) &&
+                IsOverlappingPoint(
+                    center,
+                    halfExtents,
+                    currentEquipmentPoint,
+                    snapPadding + snapReleasePadding
+                ))
+            {
+                return currentEquipmentPoint;
+            }
+        }
 
         GameObject nearestPoint = null;
         float nearestDistance = float.MaxValue;
 
         for (int i = 0; i < equipmentPoints.Length; i++)
         {
-            if (equipments[i] != null &&
-                equipments[i] != selectedObject)
+            if (!IsPointAvailable(i))
             {
                 continue;
             }
 
-            BoxCollider pointCollider =
-                equipmentPoints[i].GetComponent<BoxCollider>();
+            GameObject point = equipmentPoints[i];
 
-            if (pointCollider == null ||
-                !pointCollider.enabled ||
-                !pointCollider.gameObject.activeInHierarchy)
+            if (!IsOverlappingPoint(center, halfExtents, point, snapPadding))
             {
                 continue;
             }
 
-            bool isOverlap = false;
-
-            foreach (Collider overlap in overlaps)
-            {
-                if (overlap == pointCollider)
-                {
-                    isOverlap = true;
-                    break;
-                }
-            }
-
-            if (!isOverlap)
-            {
-                continue;
-            }
-
-            float distance = (equipmentPoints[i].transform.position - dragPosition).sqrMagnitude;
+            float distance = (
+                point.transform.position - dragPosition
+            ).sqrMagnitude;
 
             if (distance < nearestDistance)
             {
                 nearestDistance = distance;
-                nearestPoint = equipmentPoints[i];
+                nearestPoint = point;
             }
         }
 
         return nearestPoint;
     }
 
-    private void DropEquipment()
+    private bool IsPointAvailable(int index)
     {
-        GameObject targetPoint = null;
-
-        if (TryGetDragPosition(out Vector3 dragPosition))
+        if (index < 0 ||
+            index >= equipmentPoints.Length ||
+            index >= equipments.Length)
         {
-            targetPoint = FindEquipmentPoint(dragPosition);
+            return false;
         }
 
-        if (targetPoint == null)
+        if (equipmentPoints[index] == null)
         {
-            // RestoreEquipment();
-            selectedObject.transform.SetParent(null, false);
+            return false;
+        }
 
-            selectedObject.transform.localPosition = dragPosition;
-            characterPlayer.GameManager.AddMapItems(selectedObject);
+        // 이미 다른 장비가 장착된 지점은 제외
+        if (equipments[index] != null &&
+            equipments[index] != selectedObject)
+        {
+            return false;
+        }
 
-            for (int i = 0; i < equipments.Length; i++)
+        BoxCollider box =
+            equipmentPoints[index].GetComponent<BoxCollider>();
+
+        return box != null &&
+               box.enabled &&
+               box.gameObject.activeInHierarchy;
+    }
+
+    private bool IsOverlappingPoint(Vector3 center, Vector3 halfExtents, GameObject point, float padding)
+    {
+        BoxCollider pointCollider = point.GetComponent<BoxCollider>();
+
+        if (pointCollider == null)
+        {
+            return false;
+        }
+
+        Vector3 checkExtents = halfExtents + Vector3.one * Mathf.Max(0f, padding);
+
+        Collider[] overlaps = Physics.OverlapBox(
+            center,
+            checkExtents,
+            dragRotation,
+            ~0,
+            QueryTriggerInteraction.Collide
+        );
+
+        foreach (Collider overlap in overlaps)
+        {
+            if (overlap == pointCollider)
             {
-                if (equipments[i] == selectedObject)
-                {
-                    equipments[i] = null;
-                }
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void DropEquipment()
+    {
+        Vector2 mousePosition = Input.mousePosition;
+        Inventory3DSlot slot = UIManager.Instance.GetInventorySlot(mousePosition);
+
+        if (slot != null)
+        {
+            if (slot.IsEmpty)
+            {
+                StoreEquipment(slot);
+            }
+            else
+            {
+                RestoreEquipment();
             }
 
-            ClearSelection();
             return;
         }
 
-        int originalIndex = -1;
-        int targetIndex = -1;
-
-        for (int i = 0; i < equipments.Length; i++)
-        {
-            if (equipments[i] == selectedObject)
-            {
-                originalIndex = i;
-            }
-
-            if (equipmentPoints[i] == targetPoint)
-            {
-                targetIndex = i;
-            }
-        }
-
-        if (targetIndex == -1)
+        if (UIManager.Instance.IsPointerOverInventory(mousePosition))
         {
             RestoreEquipment();
             return;
         }
 
-        if (originalIndex != -1)
+        if (TryGetDragPosition(out Vector3 dragPosition))
         {
-            equipments[originalIndex] = null;
+            GameObject targetPoint = FindEquipmentPoint(dragPosition);
+            
+            if (targetPoint != null)
+            {
+                EquipObject(targetPoint);
+                return;
+            }
+
+            if (allowMapDrop)
+            {
+                PlaceOnMap(dragPosition);
+                return;
+            }
+
+            RestoreEquipment();
         }
+    }
+
+    private void StoreEquipment(Inventory3DSlot slot)
+    {
+        if (!slot.Store(selectedObject))
+        {
+            RestoreEquipment();
+            return;
+        }
+
+        RemoveEquippedReference();
+
+        characterPlayer.GameManager.RemoveMapItems(selectedObject);
+
+        selectedObject.transform.SetParent(equipmentStorage, true);
+        selectedObject.SetActive(false);
+
+        ClearSelection();
+    }
+
+    private void EquipObject(GameObject targetPoint)
+    {
+        int targetIndex = System.Array.IndexOf(equipmentPoints, targetPoint);
+
+        if (!IsPointAvailable(targetIndex))
+        {
+            RestoreEquipment();
+            return;
+        }
+
+        RemoveEquippedReference();
 
         selectedObject.transform.SetParent(targetPoint.transform, true);
 
@@ -309,9 +479,35 @@ public class PlayerEquipment : MonoBehaviour
         selectedObject.transform.localRotation = Quaternion.identity;
 
         equipments[targetIndex] = selectedObject;
+
         characterPlayer.GameManager.RemoveMapItems(selectedObject);
 
         ClearSelection();
+    }
+
+    private void PlaceOnMap(Vector3 position)
+    {
+        RemoveEquippedReference();
+
+        selectedObject.transform.SetParent(null, true);
+
+        selectedObject.transform.SetPositionAndRotation(position, dragRotation);
+
+        characterPlayer.GameManager.AddMapItems(selectedObject);
+
+        ClearSelection();
+    }
+
+    private void RemoveEquippedReference()
+    {
+        for (int i = 0; i < equipments.Length; i++)
+        {
+            if (equipments[i] == selectedObject)
+            {
+                equipments[i] = null;
+                break;
+            }
+        }
     }
 
     private void RestoreEquipment()
@@ -327,6 +523,18 @@ public class PlayerEquipment : MonoBehaviour
         selectedObject.transform.localRotation = originalLocalRotation;
         selectedObject.transform.localScale = originalLocalScale;
 
+        if (sourceInventorySlot != null)
+        {
+            if (sourceInventorySlot.Store(selectedObject))
+            {
+                selectedObject.SetActive(false);
+            }
+            else
+            {
+                Debug.LogError("Inventory 장비 복원에 실패했습니다.");
+            }
+        }
+
         ClearSelection();
     }
 
@@ -334,6 +542,7 @@ public class PlayerEquipment : MonoBehaviour
     {
         selectedObject = null;
         currentEquipmentPoint = null;
+        sourceInventorySlot = null;
         originalParent = null;
     }
 }

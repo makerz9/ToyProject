@@ -166,6 +166,7 @@ GameObject:
   - component: {fileID: 2166812038944688390}
   - component: {fileID: 866541112822430976}
   - component: {fileID: 9121466908059151683}
+  - component: {fileID: 1514244796072269364}
   m_Layer: 6
   m_Name: WeaponGun
   m_TagString: Equipment
@@ -232,6 +233,19 @@ MonoBehaviour:
   projectilePrefab: {fileID: 2301730367917979950, guid: 924a4f3b5118d274eb72e5c08c62a87f, type: 3}
   muzzle: {fileID: 5488132625465439695}
   muzzleFX: {fileID: 2772639926097608722}
+--- !u!114 &1514244796072269364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6840700517344034449}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 857b30373249d684aaf265139f73a552, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentPreviewInfo
+  previewPrefab: {fileID: 6840700517344034449, guid: 855e6f8aa2918fc4688772636ba22109, type: 3}
 --- !u!1 &8728986781964132369
 GameObject:
   m_ObjectHideFlags: 0

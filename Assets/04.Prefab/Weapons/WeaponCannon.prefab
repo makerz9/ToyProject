@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 1170600117834120875}
   - component: {fileID: -5464807756579197198}
   - component: {fileID: 7121362389697610660}
+  - component: {fileID: 6783769362780310494}
   m_Layer: 6
   m_Name: WeaponCannon
   m_TagString: Equipment
@@ -200,6 +201,19 @@ MonoBehaviour:
   projectilePrefab: {fileID: 2301730367917979950, guid: a3b090f77886a9942ac1edc994c99c00, type: 3}
   muzzle: {fileID: 7788247920957285338}
   muzzleFX: {fileID: 6469577707871459113}
+--- !u!114 &6783769362780310494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4875841696388592165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 857b30373249d684aaf265139f73a552, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentPreviewInfo
+  previewPrefab: {fileID: 4875841696388592165, guid: e2b1063a625aa584abb712554a0526cc, type: 3}
 --- !u!1 &8463374012462838723
 GameObject:
   m_ObjectHideFlags: 0
