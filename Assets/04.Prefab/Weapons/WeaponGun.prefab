@@ -166,7 +166,7 @@ GameObject:
   - component: {fileID: 866541112822430976}
   - component: {fileID: 9121466908059151683}
   m_Layer: 6
-  m_Name: Gun
+  m_Name: WeaponGun
   m_TagString: Equipment
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -226,7 +226,7 @@ MonoBehaviour:
   id: 3000
   weaponName: Gun
   weaponType: 1
-  weaponDamage: 5
+  weaponDamage: 10
   weaponAttackInterval: 1
   projectilePrefab: {fileID: 2301730367917979950, guid: 924a4f3b5118d274eb72e5c08c62a87f, type: 3}
   muzzle: {fileID: 5488132625465439695}

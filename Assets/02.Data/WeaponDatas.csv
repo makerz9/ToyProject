@@ -1,5 +1,5 @@
 id,name,type,damage,attackInterval
-3000,Gun,Range,5,1
-3001,Saw,Melee,20,0.5
-3002,Cannon,Range,10,1
+3000,Gun,Range,10,1
+3001,Saw,Melee,20,0.25
+3002,Cannon,Range,30,1
 3003,Laser,Range,20,2

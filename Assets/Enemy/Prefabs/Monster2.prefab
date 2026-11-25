@@ -342,7 +342,7 @@ GameObject:
   - component: {fileID: 2501497239710089050}
   - component: {fileID: 2186367214105904760}
   - component: {fileID: 891843512402715272}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Monster2
   m_TagString: Untagged
   m_Icon: {fileID: 0}

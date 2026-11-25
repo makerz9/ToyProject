@@ -7,6 +7,9 @@ public class WeaponLaser : WeaponBase
     [SerializeField] private float range = 20f;
     [SerializeField] private LayerMask targetLayer;      // Enemy
 
+    [SerializeField] private GameObject beamEffectPrefab;   // 에셋 이펙트 프리팹
+    [SerializeField] private float effectLifeTime = 1f;      // 이펙트 유지 시간
+
     protected override void Fire()
     {
         //throw new System.NotImplementedException();
@@ -23,6 +26,10 @@ public class WeaponLaser : WeaponBase
             if (hit.collider.TryGetComponent(out IDamageable target)) //!@#
                 target.TakeDamage(weaponDamage);
         }
+
+        GameObject fx = Instantiate(beamEffectPrefab, muzzle.position, muzzle.rotation);
+        fx.transform.SetParent(muzzle);
+        Destroy(fx, effectLifeTime);
 
         // 확인용: Scene 창에 빨간 선 0.5초
         Debug.DrawRay(muzzle.position, muzzle.forward * range, Color.red, 0.5f);
