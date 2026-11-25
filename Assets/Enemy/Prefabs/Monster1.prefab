@@ -324,9 +324,9 @@ MonoBehaviour:
   target: {fileID: 0}
   targetLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   traceDistance: 10
-  attackDistance: 3
+  attackDistance: 6
   enemyCollider: {fileID: 0}
   hitClip: {fileID: 0}
   deathClip: {fileID: 0}
