@@ -85,5 +85,5 @@ public abstract class CharacterBase : MonoBehaviour, IDamageable
             Die();
     }
 
-    protected abstract void Die();
+    public abstract void Die();
 }

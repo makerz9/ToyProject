@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Events;
-using UnityEngine.Rendering.UI;
 
 public abstract class CharacterEnemy : CharacterBase
 {
@@ -233,7 +232,7 @@ public abstract class CharacterEnemy : CharacterBase
         }
     }
 
-    protected override void Die()
+    public override void Die()
     {
         if (currentStates == States.Die) return;
 
