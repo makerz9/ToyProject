@@ -381,7 +381,10 @@ MonoBehaviour:
   - {fileID: 1662304713}
   - {fileID: 66871324}
   equipmentPrefabs:
-  - {fileID: 5715218288418194658, guid: d1c257e5d1ffa084ea4455828616f5f9, type: 3}
+  - {fileID: 6840700517344034449, guid: 4b0d5464b37c0ae48a1b9fc145cf4c81, type: 3}
+  - {fileID: 4875841696388592165, guid: fa9f01ebf7b0ecd41add9087eba0e13b, type: 3}
+  - {fileID: 436322515040058559, guid: 3fada12c9e37f3e468f9e110f37c5a19, type: 3}
+  - {fileID: 2143050343510942991, guid: c220ad1b7083ce64b979d4301e710c1c, type: 3}
   equipments:
   - {fileID: 0}
   - {fileID: 0}
@@ -743,6 +746,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1248168001}
   - component: {fileID: 1248168000}
+  - component: {fileID: 1248168002}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: GameController
@@ -777,6 +781,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1248168002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1248167999}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b4f27582b68d8a4d9ddb10457a1d3dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentSpawner
+  equipments:
+  - {fileID: 4875841696388592165, guid: fa9f01ebf7b0ecd41add9087eba0e13b, type: 3}
+  - {fileID: 6840700517344034449, guid: 4b0d5464b37c0ae48a1b9fc145cf4c81, type: 3}
+  - {fileID: 436322515040058559, guid: 3fada12c9e37f3e468f9e110f37c5a19, type: 3}
+  - {fileID: 2143050343510942991, guid: c220ad1b7083ce64b979d4301e710c1c, type: 3}
 --- !u!1 &1290562758
 GameObject:
   m_ObjectHideFlags: 3

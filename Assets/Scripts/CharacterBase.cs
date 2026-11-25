@@ -31,10 +31,9 @@ public abstract class CharacterBase : MonoBehaviour, IDamageable
         get
         {
             return currentHp;
-
         }
 
-        private set
+        protected set
         {
             currentHp = Mathf.Clamp(value, 0, maxHp);
 
