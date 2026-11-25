@@ -235,8 +235,6 @@ GameObject:
   - component: {fileID: 495309105816249989}
   - component: {fileID: 3945413773695469381}
   - component: {fileID: 6604406411949757437}
-  - component: {fileID: 1971182940513311818}
-  - component: {fileID: 273616271023606244}
   m_Layer: 0
   m_Name: Monster1
   m_TagString: Untagged
@@ -311,26 +309,27 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2884298786080765213}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: adea92db461de6943842657885285ea3, type: 3}
+  m_Script: {fileID: 11500000, guid: c4ebd7e83d1d161498b2bbc30ff8a0bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  id: 2001
+  characterName: 
+  maxHp: 0
+  moveSpeed: 0
+  enemyTable: {fileID: 11400000, guid: 691da75e6819f9f4da8f342b55459115, type: 2}
+  damage: 0
+  attackInterval: 0
   target: {fileID: 0}
   targetLayer:
     serializedVersion: 2
     m_Bits: 0
   traceDistance: 10
-  AttackDistance: 3
-  moveSpeed: 3.5
-  lastAttackTime: 0.5
-  AttakInterber: 0.5
-  damage: 10
-  enemyCollider: {fileID: 495309105816249989}
-  enemyRenderer: {fileID: 1718970225321964467}
+  attackDistance: 3
+  enemyCollider: {fileID: 0}
   hitClip: {fileID: 0}
   deathClip: {fileID: 0}
-  startingHealth: 100
   OnDead:
     m_PersistentCalls:
       m_Calls: []
@@ -356,72 +355,6 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!114 &1971182940513311818
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2884298786080765213}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1bcfa932240f13643aa2778382b36ab1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemySeeker
-  id: 2001
-  characterName: 
-  maxHp: 0
-  moveSpeed: 0
-  enemyTable: {fileID: 11400000, guid: 691da75e6819f9f4da8f342b55459115, type: 2}
-  damage: 0
-  attackInterval: 0
-  target: {fileID: 0}
-  targetLayer:
-    serializedVersion: 2
-    m_Bits: 64
-  traceDistance: 10
-  attackDistance: 7
-  enemyCollider: {fileID: 495309105816249989}
-  hitClip: {fileID: 0}
-  deathClip: {fileID: 0}
-  OnDead:
-    m_PersistentCalls:
-      m_Calls: []
-  projectilePrefab: {fileID: 0}
-  firePoint: {fileID: 0}
---- !u!114 &273616271023606244
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2884298786080765213}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1bcfa932240f13643aa2778382b36ab1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemySeeker
-  id: 0
-  characterName: 
-  maxHp: 0
-  moveSpeed: 0
-  enemyTable: {fileID: 0}
-  damage: 0
-  attackInterval: 0
-  target: {fileID: 0}
-  targetLayer:
-    serializedVersion: 2
-    m_Bits: 0
-  traceDistance: 10
-  attackDistance: 3
-  enemyCollider: {fileID: 0}
-  hitClip: {fileID: 0}
-  deathClip: {fileID: 0}
-  OnDead:
-    m_PersistentCalls:
-      m_Calls: []
-  projectilePrefab: {fileID: 0}
-  firePoint: {fileID: 0}
 --- !u!1 &3172044132780782048
 GameObject:
   m_ObjectHideFlags: 0
