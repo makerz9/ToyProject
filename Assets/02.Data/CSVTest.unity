@@ -397,7 +397,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6840700517344034449, guid: 4b0d5464b37c0ae48a1b9fc145cf4c81, type: 3}
       propertyPath: m_Name
-      value: Gun
+      value: WeaponGun
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -553,7 +553,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2143050343510942991, guid: c220ad1b7083ce64b979d4301e710c1c, type: 3}
       propertyPath: m_Name
-      value: Shocker1
+      value: WeaponLaser
       objectReference: {fileID: 0}
     - target: {fileID: 5208746475576939701, guid: c220ad1b7083ce64b979d4301e710c1c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -597,8 +597,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 5208746475576939701, guid: c220ad1b7083ce64b979d4301e710c1c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1659651134}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2143050343510942991, guid: c220ad1b7083ce64b979d4301e710c1c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 999761540}
   m_SourcePrefab: {fileID: 100100000, guid: c220ad1b7083ce64b979d4301e710c1c, type: 3}
 --- !u!1 &549853232
 GameObject:
@@ -902,6 +908,40 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 934833895}
   m_CullTransparentMesh: 1
+--- !u!1 &999761537 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2143050343510942991, guid: c220ad1b7083ce64b979d4301e710c1c, type: 3}
+  m_PrefabInstance: {fileID: 395621422}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &999761539 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5208746475576939701, guid: c220ad1b7083ce64b979d4301e710c1c, type: 3}
+  m_PrefabInstance: {fileID: 395621422}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &999761540
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 999761537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11e23a5490a3d1b4fb384e6bf2a7aeba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponLaser
+  weaponTable: {fileID: 11400000, guid: 5c4b29b0a15e00a4683ff26f677c70be, type: 2}
+  id: 3003
+  weaponName: Laser
+  weaponType: 1
+  weaponDamage: 20
+  weaponAttackInterval: 2
+  radius: 0.25
+  muzzle: {fileID: 1659651134}
+  range: 40
+  targetLayer:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!1001 &1047696076
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -921,6 +961,10 @@ PrefabInstance:
     - target: {fileID: 2884298786080765213, guid: e03423acdd3ac82468bac892dd2a6298, type: 3}
       propertyPath: m_Layer
       value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2884298786080765213, guid: e03423acdd3ac82468bac892dd2a6298, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3879205318263590734, guid: e03423acdd3ac82468bac892dd2a6298, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1082,6 +1126,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 3151283080493594916, guid: 30ee0516502d18c4eb7d3c0c00c86481, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7094008741388749628, guid: 30ee0516502d18c4eb7d3c0c00c86481, type: 3}
       propertyPath: targetLayer.m_Bits
       value: 0
@@ -1217,6 +1265,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1391004404}
+  - component: {fileID: 1391004405}
   m_Layer: 0
   m_Name: UIManager
   m_TagString: Untagged
@@ -1239,6 +1288,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1391004405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1391004403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21f0dac9cecf8994ea2ce2bd00c5a3fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIManager
+  hpBar: {fileID: 934833897}
+  hpText: {fileID: 1600573948}
+--- !u!4 &1421764962 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7788247920957285338, guid: fa9f01ebf7b0ecd41add9087eba0e13b, type: 3}
+  m_PrefabInstance: {fileID: 1634054977}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1599222712
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1249,7 +1317,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 436322515040058559, guid: 3fada12c9e37f3e468f9e110f37c5a19, type: 3}
       propertyPath: m_Name
-      value: Saw
+      value: WeaponSaw
       objectReference: {fileID: 0}
     - target: {fileID: 1472860871183214194, guid: 3fada12c9e37f3e468f9e110f37c5a19, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1483,13 +1551,73 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4875841696388592165, guid: fa9f01ebf7b0ecd41add9087eba0e13b, type: 3}
       propertyPath: m_Name
-      value: Cannon
+      value: WeaponCannon
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4420703038261419911, guid: fa9f01ebf7b0ecd41add9087eba0e13b, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4875841696388592165, guid: fa9f01ebf7b0ecd41add9087eba0e13b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1634054982}
   m_SourcePrefab: {fileID: 100100000, guid: fa9f01ebf7b0ecd41add9087eba0e13b, type: 3}
+--- !u!1 &1634054978 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4875841696388592165, guid: fa9f01ebf7b0ecd41add9087eba0e13b, type: 3}
+  m_PrefabInstance: {fileID: 1634054977}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1634054982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634054978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3028474c43d021944a57bd86a0904627, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponRange
+  weaponTable: {fileID: 11400000, guid: 5c4b29b0a15e00a4683ff26f677c70be, type: 2}
+  id: 3002
+  weaponName: Cannon
+  weaponType: 1
+  weaponDamage: 10
+  weaponAttackInterval: 1
+  projectilePrefab: {fileID: 2301730367917979950, guid: a3b090f77886a9942ac1edc994c99c00, type: 3}
+  muzzle: {fileID: 1421764962}
+--- !u!1 &1659651133
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1659651134}
+  m_Layer: 6
+  m_Name: FirePos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1659651134
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1659651133}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.424, z: 0.395}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 999761539}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1701764504
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2109,6 +2237,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2808348908724646665, guid: 52151c4dd8f9bed4e934a4501e380ddc, type: 3}
       propertyPath: m_Name
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 2808348908724646665, guid: 52151c4dd8f9bed4e934a4501e380ddc, type: 3}
+      propertyPath: m_TagString
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 3139994717337278741, guid: 52151c4dd8f9bed4e934a4501e380ddc, type: 3}

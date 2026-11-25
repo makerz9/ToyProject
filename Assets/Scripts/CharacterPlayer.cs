@@ -26,6 +26,11 @@ public class CharacterPlayer : CharacterBase
         Init(stat);
     }
 
+    protected override void OnHpChanged()
+    {
+        UIManager.Instance?.UpdateHP(CurrentHp, MaxHp);
+    }
+
     public override void Die()
     {
         gameObject.SetActive(false);

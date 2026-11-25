@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1469044936418871834
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7788247920957285338}
+  m_Layer: 6
+  m_Name: FirePos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7788247920957285338
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1469044936418871834}
+  serializedVersion: 2
+  m_LocalRotation: {x: 1, y: 0, z: 0, w: 0}
+  m_LocalPosition: {x: 0, y: 0.38, z: -0.83}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1170600117834120875}
+  m_LocalEulerAnglesHint: {x: 180, y: 0, z: 0}
 --- !u!1 &3897303361857269052
 GameObject:
   m_ObjectHideFlags: 0
@@ -100,6 +131,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1170600117834120875}
   - component: {fileID: -5464807756579197198}
+  - component: {fileID: 4420703038261419911}
   m_Layer: 6
   m_Name: Cannon
   m_TagString: Equipment
@@ -122,6 +154,7 @@ Transform:
   m_Children:
   - {fileID: 2896657353491984399}
   - {fileID: 4685266501964584159}
+  - {fileID: 7788247920957285338}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &-5464807756579197198
@@ -145,6 +178,26 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.5, y: 0.6, z: 1}
   m_Center: {x: 0, y: 0.3, z: 0.15}
+--- !u!114 &4420703038261419911
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4875841696388592165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11e23a5490a3d1b4fb384e6bf2a7aeba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RangeGun
+  weaponTable: {fileID: 11400000, guid: 5c4b29b0a15e00a4683ff26f677c70be, type: 2}
+  id: 3002
+  weaponName: Cannon
+  weaponType: 1
+  weaponDamage: 10
+  weaponAttackInterval: 1
+  projectilePrefab: {fileID: 2301730367917979950, guid: a3b090f77886a9942ac1edc994c99c00, type: 3}
+  muzzle: {fileID: 7788247920957285338}
 --- !u!1 &8463374012462838723
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 
 public class UIManager : MonoBehaviour
@@ -9,6 +10,7 @@ public class UIManager : MonoBehaviour
     public static UIManager Instance { get; private set; }
 
     [SerializeField] private Image hpBar;
+    [SerializeField] private TMP_Text hpText;
 
     private void Awake()
     {
@@ -22,6 +24,7 @@ public class UIManager : MonoBehaviour
 
     public void UpdateHP(float current, float max)
     {
+        hpText.text = $"{current}/{max}";
         hpBar.fillAmount = current / max;
     }
 }
