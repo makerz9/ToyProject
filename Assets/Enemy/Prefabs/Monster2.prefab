@@ -339,10 +339,9 @@ GameObject:
   m_Component:
   - component: {fileID: 8991310306782610938}
   - component: {fileID: 8214820363073060133}
-  - component: {fileID: 7094008741388749628}
   - component: {fileID: 2501497239710089050}
   - component: {fileID: 2186367214105904760}
-  - component: {fileID: 6243260971449569128}
+  - component: {fileID: 891843512402715272}
   m_Layer: 0
   m_Name: Monster2
   m_TagString: Untagged
@@ -377,7 +376,7 @@ Animator:
   m_GameObject: {fileID: 3151283080493594916}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 5c3f3849d8b35ad48bf2d988be0d581d, type: 2}
+  m_Controller: {fileID: 9100000, guid: e40602d05007be649b5377b8918dd88a, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -389,36 +388,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &7094008741388749628
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3151283080493594916}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: adea92db461de6943842657885285ea3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  target: {fileID: 0}
-  targetLayer:
-    serializedVersion: 2
-    m_Bits: 64
-  traceDistance: 10
-  AttackDistance: 3
-  moveSpeed: 3.5
-  lastAttackTime: 0.5
-  AttakInterber: 0.5
-  damage: 10
-  enemyCollider: {fileID: 2501497239710089050}
-  enemyRenderer: {fileID: 6064914729061319895}
-  hitClip: {fileID: 0}
-  deathClip: {fileID: 0}
-  startingHealth: 100
-  OnDead:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!65 &2501497239710089050
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -462,7 +431,7 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!114 &6243260971449569128
+--- !u!114 &891843512402715272
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

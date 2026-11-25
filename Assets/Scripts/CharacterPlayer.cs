@@ -26,7 +26,7 @@ public class CharacterPlayer : CharacterBase
         Init(stat);
     }
 
-    protected override void Die()
+    public override void Die()
     {
         gameObject.SetActive(false);
     }
