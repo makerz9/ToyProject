@@ -1563,7 +1563,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   enemyPrefab:
-  - {fileID: 1971182940513311818, guid: e03423acdd3ac82468bac892dd2a6298, type: 3}
+  - {fileID: 3945413773695469381, guid: e03423acdd3ac82468bac892dd2a6298, type: 3}
   - {fileID: 891843512402715272, guid: 30ee0516502d18c4eb7d3c0c00c86481, type: 3}
   spawnPoints:
   - {fileID: 1099485422}

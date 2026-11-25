@@ -9,6 +9,7 @@ public abstract class CharacterBase : MonoBehaviour, IDamageable
 
     protected float currentHp;
     protected GameManager gameManager;
+    protected UIManager uiManager;
     public string CharacterName => characterName;
 
     public float MaxHp
@@ -36,7 +37,7 @@ public abstract class CharacterBase : MonoBehaviour, IDamageable
         protected set
         {
             currentHp = Mathf.Clamp(value, 0, maxHp);
-
+            OnHpChanged();
             Debug.Log($"{characterName} 남은 HP {currentHp}");
 
             //체력변경값
@@ -48,6 +49,7 @@ public abstract class CharacterBase : MonoBehaviour, IDamageable
     {
         GameObject findGo = GameObject.FindGameObjectWithTag("GameController");
         gameManager = findGo.GetComponent<GameManager>();
+
     }
 
     protected virtual void OnEnable()
@@ -88,6 +90,12 @@ public abstract class CharacterBase : MonoBehaviour, IDamageable
         Debug.Log($"{characterName} 피격 {damage}");
 
     }
+
+    protected virtual void OnHpChanged()
+    {
+
+    }
+
 
     public abstract void Die();
 }

@@ -235,7 +235,7 @@ GameObject:
   - component: {fileID: 495309105816249989}
   - component: {fileID: 3945413773695469381}
   - component: {fileID: 6604406411949757437}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Monster1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -324,9 +324,9 @@ MonoBehaviour:
   target: {fileID: 0}
   targetLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   traceDistance: 10
-  attackDistance: 3
+  attackDistance: 6
   enemyCollider: {fileID: 0}
   hitClip: {fileID: 0}
   deathClip: {fileID: 0}
