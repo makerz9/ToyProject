@@ -1,4 +1,5 @@
 using UnityEngine;
+using static Cinemachine.CinemachineOrbitalTransposer;
 
 public class PlayerAttack : MonoBehaviour
 {
@@ -16,16 +17,20 @@ public class PlayerAttack : MonoBehaviour
 
     private void Update()
     {
-        if (characterPlayer.GameManager.IsModifyMode) return;
-        if (!playerInput.MouseLeft) return;
+        bool holding = !characterPlayer.GameManager.IsModifyMode && playerInput.MouseLeft;
 
         foreach (GameObject eq in equipment.Equipments)
         {
-            if(eq == null)continue;
+            if (eq == null) continue;
+            if (!eq.TryGetComponent(out WeaponBase weapon)) continue;
 
-            if (eq.TryGetComponent(out WeaponBase weapon))
+                weapon.SetHolding(holding);              // 누르는 중인지 항상 알려주기
+            if (holding)
                 weapon.TryFire();
-        }
             
+        }
+
+
+
     }
 }

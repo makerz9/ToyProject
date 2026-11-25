@@ -10,6 +10,7 @@ public abstract class WeaponBase : MonoBehaviour
     [SerializeField] protected float weaponDamage;
     [SerializeField] protected float weaponAttackInterval;
 
+    protected bool isHolding;  // 지금 공격 버튼 누르는 중?
 
 
     protected GameManager gameManager;
@@ -69,4 +70,9 @@ public abstract class WeaponBase : MonoBehaviour
     }
 
     protected abstract void Fire();
+
+    public void SetHolding(bool holding)
+    {
+        isHolding = holding;
+    }
 }
