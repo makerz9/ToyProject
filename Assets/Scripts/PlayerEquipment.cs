@@ -16,6 +16,7 @@ public class PlayerEquipment : MonoBehaviour
     public GameObject[] Equipments => equipments;
     private PlayerInput playerInput;
     private CharacterPlayer characterPlayer;
+    private GameObject[] inventorySlots;
     private EquipmentModifyState state = EquipmentModifyState.None;
 
     private GameObject selectedObject;
@@ -27,6 +28,7 @@ public class PlayerEquipment : MonoBehaviour
     private Vector3 originalLocalScale;
     private Vector3 dragOffset;
     private float dragHeight;
+    private float inventoryHeight;
     private bool previousMouseLeft;
 
     private void Start()
@@ -38,6 +40,9 @@ public class PlayerEquipment : MonoBehaviour
         //transform.localScale = equipmentPrefabs[0].transform.localScale;
         equipments[0] = Instantiate(equipmentPrefabs[0], equipmentPoints[0].transform);
         //equipments[1] = Instantiate(equipmentPrefabs[1], equipmentPoints[1].transform);
+
+        inventorySlots = UIManager.Instance.GetInventorySlots();
+        inventoryHeight = inventorySlots[0].transform.position.y;
     }
 
     private void Update()
