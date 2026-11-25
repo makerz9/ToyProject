@@ -5,7 +5,7 @@ public class Projectile : MonoBehaviour
     [SerializeField] private float speed=10f;
     [SerializeField] private float lifeTime = 3f;
 
-    private float damage;
+    [SerializeField] private float damage;
 
     public void Init(float damage)
     {
@@ -23,10 +23,9 @@ public class Projectile : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if(other.TryGetComponent(out IDamageable target))
-        {
+        Debug.Log($"총알이 {other.name}에 닿음");
+        if (other.TryGetComponent(out IDamageable target))
             target.TakeDamage(damage);
-        }
         Destroy(gameObject);
     }
 }

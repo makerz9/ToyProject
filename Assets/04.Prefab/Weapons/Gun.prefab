@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &890816912705915390
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5488132625465439695}
+  m_Layer: 6
+  m_Name: FirePos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5488132625465439695
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 890816912705915390}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.5, y: -0.5, z: -0.5, w: 0.5}
+  m_LocalPosition: {x: 0, y: 1.0000001, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2166812038944688390}
+  m_LocalEulerAnglesHint: {x: -90, y: 0, z: -90}
 --- !u!1 &1330843791503213576
 GameObject:
   m_ObjectHideFlags: 0
@@ -11,7 +42,7 @@ GameObject:
   - component: {fileID: 1912160687343790317}
   - component: {fileID: 5252960526462188500}
   - component: {fileID: 2761929565724024041}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Gun1.1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -99,7 +130,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5381892257419224609}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: GunPos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -133,7 +164,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2166812038944688390}
   - component: {fileID: 866541112822430976}
-  m_Layer: 0
+  - component: {fileID: 9121466908059151683}
+  m_Layer: 6
   m_Name: Gun
   m_TagString: Equipment
   m_Icon: {fileID: 0}
@@ -154,6 +186,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5381892257419224609}
+  - {fileID: 5488132625465439695}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &866541112822430976
@@ -177,6 +210,26 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.4, y: 0.8, z: 0.75}
   m_Center: {x: 0, y: 0.4, z: 0}
+--- !u!114 &9121466908059151683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6840700517344034449}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3028474c43d021944a57bd86a0904627, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponRange
+  weaponTable: {fileID: 11400000, guid: 5c4b29b0a15e00a4683ff26f677c70be, type: 2}
+  id: 3000
+  weaponName: Gun
+  weaponType: 1
+  weaponDamage: 5
+  weaponAttackInterval: 1
+  projectilePrefab: {fileID: 2301730367917979950, guid: 924a4f3b5118d274eb72e5c08c62a87f, type: 3}
+  muzzle: {fileID: 5488132625465439695}
 --- !u!1 &8728986781964132369
 GameObject:
   m_ObjectHideFlags: 0
@@ -188,7 +241,7 @@ GameObject:
   - component: {fileID: 6962497912556407896}
   - component: {fileID: 1021503816139270259}
   - component: {fileID: 2249850117088882033}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Gun1.2
   m_TagString: Untagged
   m_Icon: {fileID: 0}

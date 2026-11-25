@@ -196,7 +196,7 @@ public class Enemy : MonoBehaviour
         return closet;
     }
 
-    public void OnDamage(float damage, Vector3 hitpoint, Vector3 hitNormal)
+    public void TakeDamage(float damage, Vector3 hitpoint, Vector3 hitNormal)
     {
         if (IsDeath) return;
 

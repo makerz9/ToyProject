@@ -13,6 +13,7 @@ public class PlayerEquipment : MonoBehaviour
     [SerializeField] private GameObject[] equipmentPoints;
     [SerializeField] private GameObject[] equipmentPrefabs;
     [SerializeField] private GameObject[] equipments = new GameObject[4];
+    public GameObject[] Equipments => equipments;
     private PlayerInput playerInput;
     private CharacterPlayer characterPlayer;
     private EquipmentModifyState state = EquipmentModifyState.None;

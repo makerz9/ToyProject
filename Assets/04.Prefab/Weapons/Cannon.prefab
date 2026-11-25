@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4685266501964584159}
   - component: {fileID: 5887575776348143678}
   - component: {fileID: 8883999035804842391}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Gun1.2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -100,7 +100,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1170600117834120875}
   - component: {fileID: -5464807756579197198}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cannon
   m_TagString: Equipment
   m_Icon: {fileID: 0}
@@ -156,7 +156,7 @@ GameObject:
   - component: {fileID: 2896657353491984399}
   - component: {fileID: 7277303946258225814}
   - component: {fileID: 6970473968416761076}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Gun1.1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
