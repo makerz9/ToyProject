@@ -47,7 +47,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
   speed: 10
-  lifeTime: 3
+  lifeTime: 1
+  damage: 0
 --- !u!136 &8649128488112832515
 CapsuleCollider:
   m_ObjectHideFlags: 0
