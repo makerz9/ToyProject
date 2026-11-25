@@ -69,4 +69,9 @@ public class GameManager : MonoBehaviour
 
         itemList.Clear();
     }
+
+    // public GameObject[] GetUIInventorySlots()
+    // {
+    //     if()
+    // }
 }

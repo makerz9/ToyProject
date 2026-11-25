@@ -9,6 +9,7 @@ TagManager:
   - Obstacle
   - Obstcales
   - Inventory
+  - ItemSlot
   layers:
   - Default
   - TransparentFX

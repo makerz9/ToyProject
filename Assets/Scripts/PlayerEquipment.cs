@@ -13,7 +13,6 @@ public class PlayerEquipment : MonoBehaviour
     [SerializeField] private GameObject[] equipmentPoints;
     [SerializeField] private GameObject[] equipmentPrefabs;
     [SerializeField] private GameObject[] equipments = new GameObject[4];
-    [SerializeField] private GameObject[] inventory = new GameObject[2];
     public GameObject[] Equipments => equipments;
     private PlayerInput playerInput;
     private CharacterPlayer characterPlayer;
@@ -110,12 +109,14 @@ public class PlayerEquipment : MonoBehaviour
         originalLocalScale = selectedObject.transform.localScale;
 
         dragHeight = selectedObject.transform.position.y;
+        // dragHeight = transform.position.y;
 
         Plane plane = new Plane(Vector3.up, new Vector3(0f, dragHeight, 0f));
 
         if (plane.Raycast(ray, out float distance))
         {
             dragOffset = selectedObject.transform.position - ray.GetPoint(distance);
+            // dragOffset = transform.position - ray.GetPoint(distance);
         }
         else
         {
