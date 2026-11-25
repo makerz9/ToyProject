@@ -122,9 +122,9 @@ public abstract class CharacterEnemy : CharacterBase
 
     private void ModifyMode(bool isModifyMode)
     {
-        if(agent != null && agent.isOnNavMesh)
+        if (agent != null && agent.isOnNavMesh)
         {
-            if(isModifyMode)
+            if (isModifyMode)
             {
                 agent.isStopped = true;
                 agent.velocity = Vector3.zero;
@@ -192,13 +192,16 @@ public abstract class CharacterEnemy : CharacterBase
 
         Vector3 dir = (target.position - transform.position).normalized;
         dir.y = 0;
-        if (dir != Vector3.zero) transform.rotation = Quaternion.LookRotation(dir);
+
+        if (dir != Vector3.zero)
+        {
+            transform.rotation = Quaternion.LookRotation(dir);
+        }
 
         if (Time.time >= lastAttackTime + attackInterval)
         {
             lastAttackTime = Time.time;
             enemyAnimator.SetBool(IdAttack, true);
-            Attack();
         }
     }
 
@@ -243,4 +246,15 @@ public abstract class CharacterEnemy : CharacterBase
         }
     }
     protected abstract void Attack();
+
+    public virtual void OnAnimationAttack()
+    {
+        if (currentStates == States.Die) return;
+        Attack();
+    }
+
+    public virtual void OnAnimationAttackEnd()
+    {
+        enemyAnimator.SetBool(IdAttack, false);
+    }
 }
