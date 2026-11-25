@@ -82,6 +82,8 @@ MonoBehaviour:
   hitPoint: {fileID: 1676572573049166160}
   pulseAmount: 0.1
   pulseSpeed: 0.5
+  hitEffectPrefab: {fileID: 8128722452544886355, guid: 5f9a26118c9fb8d41b499d7df8e1a44f, type: 3}
+  hitEffectLifeTime: 0.5
 --- !u!1 &1951841370669465967
 GameObject:
   m_ObjectHideFlags: 0

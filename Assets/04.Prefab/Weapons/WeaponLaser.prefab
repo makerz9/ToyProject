@@ -173,6 +173,8 @@ MonoBehaviour:
     m_Bits: 128
   beamEffectPrefab: {fileID: 1465169635745827702, guid: 97f1cddf08e65f54eae3dde2d11a1b69, type: 3}
   effectLifeTime: 2
+  hitEffectPrefab: {fileID: 8713368044262814423, guid: b261ecba88ad9b9499cc4f8adb698efc, type: 3}
+  hitEffectLifeTime: 1
 --- !u!1 &7551239225901808400
 GameObject:
   m_ObjectHideFlags: 0

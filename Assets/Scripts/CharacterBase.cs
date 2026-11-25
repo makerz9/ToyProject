@@ -6,6 +6,8 @@ public abstract class CharacterBase : MonoBehaviour, IDamageable
     [SerializeField] protected string characterName;
     [SerializeField] protected float maxHp;
     [SerializeField] protected float moveSpeed;
+    [SerializeField] protected GameObject dieEffect;
+    [SerializeField] protected float dieEffectLifeTime = 2f;
 
     protected float currentHp;
     protected GameManager gameManager;
@@ -86,7 +88,11 @@ public abstract class CharacterBase : MonoBehaviour, IDamageable
 
 
         if (CurrentHp <= 0)
+        {
             Die();
+            SpawnDieEffect();
+        }
+            
         Debug.Log($"{characterName} 피격 {damage}");
 
     }
@@ -98,4 +104,12 @@ public abstract class CharacterBase : MonoBehaviour, IDamageable
 
 
     public abstract void Die();
+
+    protected void SpawnDieEffect()
+    {
+        if (dieEffect == null) return;
+
+        GameObject fx = Instantiate(dieEffect, transform.position, Quaternion.identity);
+        Destroy(fx, dieEffectLifeTime);
+    }
 }
