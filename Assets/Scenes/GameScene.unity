@@ -2673,6 +2673,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9916aa42c565d043902c0c49b611d23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  enemySpawner: {fileID: 1689597451}
 --- !u!4 &2031598750
 Transform:
   m_ObjectHideFlags: 0
