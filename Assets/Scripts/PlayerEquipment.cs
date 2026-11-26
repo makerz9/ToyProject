@@ -35,30 +35,6 @@ public class PlayerEquipment : MonoBehaviour
     {
         get => selectedObject;
         set => selectedObject = value;
-        //{
-            // if (value == null)
-            // {
-            //     UIManager.Instance.SetItemDiscription(false);
-            //     UIManager.Instance.SetMouseOverDiscription(false);
-            // }
-            // else
-            // {
-            //     selectedObject = value;
-                
-            //     WeaponBase weapon = selectedObject.GetComponent<WeaponBase>();
-            //     if(weapon == null)
-            //     {
-            //         Debug.Log("noWeaponBase");
-            //         return;
-            //     }
-
-            //     UIManager.Instance.SetItemDiscription(
-            //     true,
-            //     weapon.WeaponName,
-            //     Convert.ToString(weapon.WeaponType),
-            //     Convert.ToString(weapon.WeaponDamage));
-            // }
-        //}
     }
     private GameObject hoveredObject;
     private GameObject currentEquipmentPoint;
@@ -86,10 +62,13 @@ public class PlayerEquipment : MonoBehaviour
             mainCamera = Camera.main;
         }
 
-        // 임시장착
-        //transform.localScale = equipmentPrefabs[0].transform.localScale;
-        equipments[0] = Instantiate(equipmentPrefabs[0], equipmentPoints[0].transform);
-        //equipments[1] = Instantiate(equipmentPrefabs[1], equipmentPoints[1].transform);
+        equipments[0] = Instantiate(
+            equipmentPrefabs[UnityEngine.Random.Range(0, equipmentPrefabs.Length)],
+            equipmentPoints[0].transform);
+            
+        equipments[1] = Instantiate(
+            equipmentPrefabs[UnityEngine.Random.Range(0, equipmentPrefabs.Length)],
+            equipmentPoints[1].transform);
     }
 
     private void Update()

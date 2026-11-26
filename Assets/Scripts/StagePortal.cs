@@ -14,6 +14,8 @@ public class StagePortal : MonoBehaviour
     [SerializeField] private GameManager gameManager;
     [SerializeField] private EnemySpawner enemySpawner;
 
+    public int StageCount => stageObjects.Length;
+
     public event Action<int> OnStageChanged; // 다음 스테이지 인덱스 전달
 
     private int currentStageIndex = 0;

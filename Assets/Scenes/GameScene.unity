@@ -16519,6 +16519,8 @@ MonoBehaviour:
   hpUI: {fileID: 1499463954}
   fadeUI: {fileID: 570144864}
   restartBTN: {fileID: 743041923}
+  titleImage: {fileID: 2042355738878736858}
+  titleText: {fileID: 3907060235541058053}
 --- !u!1001 &484805977
 PrefabInstance:
   m_ObjectHideFlags: 0

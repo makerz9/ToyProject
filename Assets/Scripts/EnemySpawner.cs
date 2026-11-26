@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -37,10 +36,12 @@ public class EnemySpawner : MonoBehaviour
     private Vector3 lastDeadPosition;
     private bool hasDeadPosition = false;
     private bool isPortalOpened = false;
+    private StagePortal stagePortal;
 
     private void Start()
     {
         BeginStage(0);
+        stagePortal = portal.GetComponent<StagePortal>();
     }
 
     private void Update()
@@ -51,7 +52,7 @@ public class EnemySpawner : MonoBehaviour
         if (!isPortalOpened && deadCount >= targetKills && enemies.Count == 0)
         {
             isPortalOpened = true;
-            Debug.Log($"스테이지 {currentStageIndex + 1} 클리어! 포탈 오픈");
+            Debug.Log($"스테이지 {++currentStageIndex} 클리어! 포탈 오픈");
 
             if (portal != null)
             {
@@ -62,7 +63,15 @@ public class EnemySpawner : MonoBehaviour
                 {
                     spawnPos = hit.position;
                 }
+                
+                if(stagePortal.StageCount == currentStageIndex)
+                {
+                    UIManager.Instance?.OnGameOver(true);
+                    GameManager.Instance?.GameOverTime0();
+                    return;
+                }
 
+                GameManager.Instance.StageClear(spawnPos);
                 portal.transform.position = spawnPos;
                 portal.SetActive(true);
             }

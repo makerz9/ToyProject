@@ -34,7 +34,7 @@ public class CharacterPlayer : CharacterBase
 
     public override void Die()
     {
-        UIManager.Instance?.OnGameOver();
+        UIManager.Instance?.OnGameOver(false);
         GameManager.Instance?.GameOverTime0();
         gameObject.SetActive(false);
         

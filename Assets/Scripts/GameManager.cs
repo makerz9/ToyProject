@@ -61,7 +61,7 @@ public class GameManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.C))
         {
-            StageClear();
+            StageClear(playerTransform.position);
         }
     }
 
@@ -75,12 +75,12 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void StageClear()
+    public void StageClear(Vector3 pos)
     {
-        Vector3 playerPosition = playerTransform.position;
-        playerPosition.x += Random.Range(-2, 2);
-        playerPosition.z += Random.Range(-2, 2);
-        itemList.Add(equipmentSpawner.CreateEquipment(playerPosition));
+        Vector3 createPosition = pos;
+        createPosition.x += Random.Range(-2, 2);
+        createPosition.z += Random.Range(-2, 2);
+        itemList.Add(equipmentSpawner.CreateEquipment(createPosition));
     }
 
     public void StageChange()

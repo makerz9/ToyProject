@@ -35,6 +35,8 @@ public class UIManager : MonoBehaviour
     [SerializeField] private CanvasGroup hpUI;
     [SerializeField] private CanvasGroup fadeUI;
     [SerializeField] private Button restartBTN;
+    [SerializeField] private Image titleImage;
+    [SerializeField] private TMP_Text titleText;
 
     private void Awake()
     {
@@ -155,8 +157,13 @@ public class UIManager : MonoBehaviour
         return false;
     }
 
-    public void OnGameOver()
+    public void OnGameOver(bool isClear)
     {
+        if(isClear)
+        {
+            titleImage.color = Color.green;
+            titleText.text = "GAMECLEAR";
+        }
         gameOverUI.gameObject.SetActive(true);
         StartCoroutine(Fade(gameOverUI, 0f, 1f, 4f));   // 0 → 1, 2초
         StartCoroutine(Fade(hpUI, 1f, 0f, 3f)); // 1 → 0, 1초
