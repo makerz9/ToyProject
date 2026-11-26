@@ -108,6 +108,11 @@ public class GameManager : MonoBehaviour
         itemList.Clear();
     }
 
+    public void SetEnemySpawnerBeginStage(int stageIndex)
+    {
+        enemySpawner.BeginStage(stageIndex);
+    }
+    
     private void PlaySound()
     {
         if (soundSfx == SfxType.None) return;                  // 설정 안 했으면 무시
