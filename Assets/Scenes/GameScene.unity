@@ -14554,6 +14554,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 40eef8e8ad2ef754e8ff32abf724db72, type: 3}
+--- !u!1 &287848643 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6875642544038529914, guid: 3c0bbbf09337c2d44a41065a73f81246, type: 3}
+  m_PrefabInstance: {fileID: 442431125}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &287852476
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22168,7 +22173,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &442431128 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3805146649466698012, guid: 3c0bbbf09337c2d44a41065a73f81246, type: 3}
+  m_CorrespondingSourceObject: {fileID: 4955671609771260127, guid: 3c0bbbf09337c2d44a41065a73f81246, type: 3}
   m_PrefabInstance: {fileID: 442431125}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
@@ -22177,9 +22182,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
---- !u!1 &442431129 stripped
+--- !u!114 &442431129 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3187042250700062414, guid: 3c0bbbf09337c2d44a41065a73f81246, type: 3}
+  m_PrefabInstance: {fileID: 442431125}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!1 &442431130 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 6875642544038529914, guid: 3c0bbbf09337c2d44a41065a73f81246, type: 3}
+  m_CorrespondingSourceObject: {fileID: 7863551181374024994, guid: 3c0bbbf09337c2d44a41065a73f81246, type: 3}
   m_PrefabInstance: {fileID: 442431125}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &446084927
@@ -24519,8 +24535,11 @@ MonoBehaviour:
   hpBar: {fileID: 1499463951}
   hpText: {fileID: 1499463950}
   uiModifyMode: {fileID: 442431127}
-  uiSelectedItemDescription: {fileID: 442431129}
-  descriptionText: {fileID: 442431128}
+  uiSelectedItemDescription: {fileID: 287848643}
+  descriptionText: {fileID: 960220912}
+  uiMouseOverItemDescription: {fileID: 442431130}
+  mouseOverIconText: {fileID: 442431129}
+  mouseOverActionText: {fileID: 442431128}
   inventorySlots:
   - {fileID: 1425999348}
   - {fileID: 100995400}
@@ -30024,6 +30043,10 @@ PrefabInstance:
     - target: {fileID: 7308528232458585163, guid: 52151c4dd8f9bed4e934a4501e380ddc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8753342783528344196, guid: 52151c4dd8f9bed4e934a4501e380ddc, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8774653643420249680, guid: 52151c4dd8f9bed4e934a4501e380ddc, type: 3}
       propertyPath: mainCamera
@@ -49859,6 +49882,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 40eef8e8ad2ef754e8ff32abf724db72, type: 3}
+--- !u!114 &960220912 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3805146649466698012, guid: 3c0bbbf09337c2d44a41065a73f81246, type: 3}
+  m_PrefabInstance: {fileID: 442431125}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &960433550
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -54349,12 +54383,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
