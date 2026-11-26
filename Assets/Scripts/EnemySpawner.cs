@@ -4,20 +4,33 @@ using System.Collections;
 
 public class EnemySpawner : MonoBehaviour
 {
-    public Camera playerCamera;
-    public Transform playerTransform;
     public StageManager stageManager;
     public GameManager gameManager;
+
+
     public CharacterEnemy[] enemyPrefab;
     public Transform[] spawnPoints;
-
+    private int baseSpawnCount = 10;
+    private int spawnCountIncreasePerStage = 10;
     public float spawnInterval = 1.5f;    // 스폰 주기
-
     public float returnDelay = 2f;  // 사망 후 풀로 돌아가는 대기 시간
 
     private readonly List<CharacterEnemy> enemies = new List<CharacterEnemy>();
     private readonly List<CharacterEnemy> enemyPool = new List<CharacterEnemy>();
-    private int wave = 0;
+    private int Stage = 0;
+
+    private void Start()
+    {
+        if (enemyPrefab == null || spawnPoints == null || spawnPoints.Length == 0)
+        {
+            return;
+        }
+
+        if (enemies.Count == 0)
+        {
+            SpawnStage(baseSpawnCount);
+        }
+    }
 
     private void Update()
     {
@@ -28,21 +41,20 @@ public class EnemySpawner : MonoBehaviour
 
         if (enemies.Count == 0)
         {
-            SpawnWave();
+            SpawnStage(baseSpawnCount + spawnCountIncreasePerStage);
+            Stage++;
         }
     }
 
-    private void SpawnWave()
+    private void SpawnStage(int baseSpawnCount)
     {
-        wave++;
-
-        int count = Mathf.RoundToInt(wave * 10f);
+        int count = Mathf.RoundToInt(baseSpawnCount);
         for (int i = 0; i < count; i++)
         {
             CharacterEnemy chosenPrefab = GetPrefabForWave();
             CreateEnemy(chosenPrefab);
         }
-        // uiManager.SetwaveTaxt(wave, zombies.Count);
+        // uiManager.SetwaveTaxt(Stage, Enemy.Count);
     }
 
     private CharacterEnemy GetPrefabForWave()
