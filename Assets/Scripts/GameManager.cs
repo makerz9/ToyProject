@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -111,5 +112,24 @@ public class GameManager : MonoBehaviour
     {
         if (soundSfx == SfxType.None) return;                  // 설정 안 했으면 무시
         SoundManager.Instance.PlaySFX(soundSfx);
+    }
+
+    public void GameOverTime0()
+    {
+        StartCoroutine(SlowToStop(4f));
+    }
+
+    private IEnumerator SlowToStop(float duration)
+    {
+        float t = 0f;
+
+        while (t < duration)
+        {
+            t += Time.unscaledDeltaTime;                           //  timeScale이 줄어도 실제 시간으로 셈
+            Time.timeScale = Mathf.Lerp(1f, 0f, t / duration);
+            yield return null;                          // 다음 프레임까지 쉬기
+        }
+
+        Time.timeScale = 0f;
     }
 }
