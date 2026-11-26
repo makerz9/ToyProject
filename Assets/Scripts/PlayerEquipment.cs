@@ -158,6 +158,7 @@ public class PlayerEquipment : MonoBehaviour
 
         selectedObject = equipment;
 
+
         SaveOriginalTransform();
 
         sourceInventorySlot = null;
@@ -178,10 +179,14 @@ public class PlayerEquipment : MonoBehaviour
 
         selectedObject.transform.SetParent(null, true);
 
+
         dragRotation = selectedObject.transform.rotation;
         dragScale = selectedObject.transform.lossyScale;
 
-        currentEquipmentPoint = null;
+        bool fromPoint = originalParent != null &&
+                 System.Array.IndexOf(equipmentPoints, originalParent.gameObject) >= 0;
+        currentEquipmentPoint = fromPoint ? originalParent.gameObject : null;
+
         state = EquipmentModifyState.Drag;
     }
 
@@ -248,7 +253,9 @@ public class PlayerEquipment : MonoBehaviour
         {
             return;
         }
-        
+
+        GameObject previousPoint = currentEquipmentPoint;
+
         dragPosition.y = 0.5f;
 
         if (UIManager.Instance.IsPointerOverInventory(Input.mousePosition))
@@ -273,6 +280,17 @@ public class PlayerEquipment : MonoBehaviour
         {
             selectedObject.transform.SetPositionAndRotation(dragPosition, dragRotation);
         }
+
+        if (previousPoint != currentEquipmentPoint)                     // 값이 바뀐 순간만
+            OnSnapChanged(currentEquipmentPoint);
+    }
+
+    private void OnSnapChanged(GameObject newPoint)
+    {
+        if (!selectedObject.TryGetComponent(out WeaponBase weapon)) return;
+
+        if (newPoint != null) weapon.OnAttached();           // 붙음
+        else weapon.OnDetached();           // 떨어짐
     }
 
     private GameObject FindEquipmentPoint(Vector3 dragPosition)
@@ -402,6 +420,9 @@ public class PlayerEquipment : MonoBehaviour
 
     private void DropEquipment()
     {
+        // 함수들이 selectedObject를 비우기 전에, 무기를 먼저 꺼내 두기
+        selectedObject.TryGetComponent(out WeaponBase weapon);
+
         Vector2 mousePosition = Input.mousePosition;
         Inventory3DSlot slot = UIManager.Instance.GetInventorySlot(mousePosition);
 
@@ -429,7 +450,9 @@ public class PlayerEquipment : MonoBehaviour
         {
             dragPosition.y = 0.5f;
             GameObject targetPoint = FindEquipmentPoint(dragPosition);
+
             
+
             if (targetPoint != null)
             {
                 EquipObject(targetPoint);

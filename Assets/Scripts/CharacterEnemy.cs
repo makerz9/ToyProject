@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Events;
+using System.Collections;                    // 
+using System.Collections.Generic;
 
 public abstract class CharacterEnemy : CharacterBase
 {
@@ -35,6 +37,16 @@ public abstract class CharacterEnemy : CharacterBase
     public static readonly int IdHasTarget = Animator.StringToHash("HasTarget");
     public static readonly int IdAttack = Animator.StringToHash("Attack");
     public static readonly int IdDie = Animator.StringToHash("Die");
+
+
+    //
+    [SerializeField] private Color hitColor = Color.red;
+    [SerializeField] private float hitFlashTime = 0.5f;
+
+    private Renderer[] modelRenderers;
+    private MaterialPropertyBlock mpb;
+    private Coroutine flashRoutine;
+    private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");   // URP Lit 색 이름
 
     private States currentStates;
     public States CurrentStates
@@ -74,6 +86,14 @@ public abstract class CharacterEnemy : CharacterBase
         agent = GetComponent<NavMeshAgent>();
         enemyAnimator = GetComponent<Animator>();
         enemyAudioSource = GetComponent<AudioSource>();
+
+        var list = new List<Renderer>();
+        foreach (var r in GetComponentsInChildren<Renderer>())
+            if (!(r is ParticleSystemRenderer)) list.Add(r);
+        modelRenderers = list.ToArray();
+        mpb = new MaterialPropertyBlock();
+
+        Debug.Log($"[{name}] 모델 렌더러 {modelRenderers.Length}개");
     }
 
     protected override void Start()
@@ -98,6 +118,12 @@ public abstract class CharacterEnemy : CharacterBase
     protected override void OnDisable()
     {
         base.OnDisable();
+        if (flashRoutine != null)
+        {
+            StopCoroutine(flashRoutine);
+            ClearFlash();
+        }
+
         if (agent != null && agent.isOnNavMesh)
         {
             agent.ResetPath();
@@ -153,6 +179,47 @@ public abstract class CharacterEnemy : CharacterBase
                 break;
         }
     }
+
+    public override void TakeDamage(float damage)
+    {
+        if (currentStates == States.Die) return;
+
+        base.TakeDamage(damage);
+
+        if (currentHp <= 0) return;                         // 죽었으면 끝
+
+        // 사운드: 있을 때만
+        if (enemyAudioSource != null && hitClip != null)
+            enemyAudioSource.PlayOneShot(hitClip);
+
+        // 빨개짐: 사운드와 상관없이 항상
+        if (flashRoutine != null) StopCoroutine(flashRoutine);
+        flashRoutine = StartCoroutine(HitFlash());
+    }
+
+
+    private IEnumerator HitFlash()
+    {
+        Debug.Log($"[{name}] 빨개짐 시작");
+        foreach (var r in modelRenderers)
+        {
+            r.GetPropertyBlock(mpb);
+            mpb.SetColor(BaseColorId, hitColor);
+            r.SetPropertyBlock(mpb);
+        }
+
+        yield return new WaitForSeconds(hitFlashTime);       // 0.5초 대기
+
+        ClearFlash();
+    }
+
+    private void ClearFlash()
+    {
+        foreach (var r in modelRenderers)
+            r.SetPropertyBlock(null);              // 덮어쓴 거 지우기 → 원래 색
+        flashRoutine = null;
+    }
+
 
     protected virtual void UpdateIdle()
     {
@@ -223,17 +290,7 @@ public abstract class CharacterEnemy : CharacterBase
         return closest;
     }
 
-    public override void TakeDamage(float damage)
-    {
-        if (currentStates == States.Die) return;
 
-        base.TakeDamage(damage);
-
-        if (currentHp > 0 && enemyAudioSource != null && hitClip != null)
-        {
-            enemyAudioSource.PlayOneShot(hitClip);
-        }
-    }
 
     public override void Die()
     {
@@ -252,6 +309,8 @@ public abstract class CharacterEnemy : CharacterBase
         if (currentStates == States.Die) return;
         Attack();
     }
+
+
 
     public virtual void OnAnimationAttackEnd()
     {
