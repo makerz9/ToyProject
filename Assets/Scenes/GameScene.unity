@@ -31861,7 +31861,7 @@ MonoBehaviour:
   spawnCenter: {fileID: 1997389427}
   spawnRadius: 30
   sampleMaxDistance: 5
-  minSpacing: 20
+  minSpacing: 15
   maxAttemptsPerPlanet: 20
   spawnOnStart: 1
 --- !u!4 &1657638569
