@@ -114,4 +114,15 @@ public class EnemySpawner : MonoBehaviour
             }
         }
     }
+
+    public void SetEnemiesModifyMode(bool isModify)
+    {
+        foreach (var enemy in enemies)
+        {
+            if (enemy != null && enemy.CurrentStates != CharacterEnemy.States.Die)
+            {
+                enemy.CurrentStates = isModify ? CharacterEnemy.States.ModifyMode : CharacterEnemy.States.Idle;
+            }
+        }
+    }
 }

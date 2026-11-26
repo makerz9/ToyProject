@@ -6,6 +6,7 @@ public abstract class CharacterEnemy : CharacterBase
 {
     public enum States
     {
+        ModifyMode,
         Idle,
         Trace,
         Attack,
@@ -45,20 +46,30 @@ public abstract class CharacterEnemy : CharacterBase
             currentStates = value;
             switch (currentStates)
             {
+                case States.ModifyMode:
+                    enemyAnimator.speed = 0f;
+                    enemyAnimator.SetBool(IdHasTarget, false);
+                    enemyAnimator.SetBool(IdAttack, false);
+                    agent.isStopped = true;
+                    break;
                 case States.Idle:
+                    enemyAnimator.speed = 1f;
                     enemyAnimator.SetBool(IdHasTarget, false);
                     agent.isStopped = true;
                     break;
                 case States.Trace:
+                    enemyAnimator.speed = 1f;
                     enemyAnimator.SetBool(IdHasTarget, true);
                     agent.isStopped = false;
                     agent.speed = moveSpeed;
                     break;
                 case States.Attack:
+                    enemyAnimator.speed = 1f;
                     enemyAnimator.SetBool(IdHasTarget, false);
                     agent.isStopped = true;
                     break;
                 case States.Die:
+                    enemyAnimator.speed = 1f;
                     enemyAnimator.SetTrigger(IdDie);
                     enemyAnimator.SetBool(IdHasTarget, false);
                     agent.isStopped = true;
@@ -120,26 +131,13 @@ public abstract class CharacterEnemy : CharacterBase
         attackInterval = e.attackInterval;
     }
 
-    private void ModifyMode(bool isModifyMode)
-    {
-        if (agent != null && agent.isOnNavMesh)
-        {
-            if (isModifyMode)
-            {
-                agent.isStopped = true;
-                agent.velocity = Vector3.zero;
-            }
-            else if (currentStates == States.Trace)
-            {
-                agent.isStopped = false;
-            }
-        }
-    }
-
     private void Update()
     {
         switch (currentStates)
         {
+            case States.ModifyMode:
+                ModifyMode();
+                break;
             case States.Idle:
                 UpdateIdle();
                 break;
@@ -151,6 +149,15 @@ public abstract class CharacterEnemy : CharacterBase
                 break;
             case States.Die:
                 break;
+        }
+    }
+
+    private void ModifyMode()
+    {
+        if (agent != null && agent.isOnNavMesh)
+        {
+            CurrentStates = States.ModifyMode;
+            agent.velocity = Vector3.zero;
         }
     }
 
