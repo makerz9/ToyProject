@@ -6007,7 +6007,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -6063,6 +6063,7 @@ MonoBehaviour:
   - {fileID: 4875841696388592165, guid: ac447c05af1f7dd47abdcb0f2bde1fcf, type: 3}
   - {fileID: 2143050343510942991, guid: 14b4c87601f97774b8259a8d02008516, type: 3}
   - {fileID: 436322515040058559, guid: 4b5c7e73402af51499a2b319d6f3088c, type: 3}
+  - {fileID: 2143050343510942991, guid: 88f55f6d17e7fec448d188494eecd855, type: 3}
   equipments:
   - {fileID: 0}
   - {fileID: 0}
