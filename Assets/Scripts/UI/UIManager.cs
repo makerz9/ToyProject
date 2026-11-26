@@ -9,9 +9,13 @@ public class UIManager : MonoBehaviour
 
     [SerializeField] private Image hpBar;
     [SerializeField] private TMP_Text hpText;
+
     [SerializeField] private GameObject uiModifyMode;
     [SerializeField] private GameObject uiSelectedItemDescription;
     [SerializeField] private TMP_Text descriptionText;
+    [SerializeField] private GameObject uiMouseOverItemDescription;
+    [SerializeField] private TMP_Text mouseOverIconText;
+    [SerializeField] private TMP_Text mouseOverActionText;
 
     [SerializeField] private Inventory3DSlot[] inventorySlots;
     [SerializeField] private RectTransform[] inventoryAreas;
@@ -46,6 +50,18 @@ public class UIManager : MonoBehaviour
     {
         uiSelectedItemDescription.SetActive(active);
         descriptionText.text = $"Name: {name}\nType: {attackType}\nDamage: {damage}";
+    }
+    
+    public void SetMouseOverDiscription(bool active, string iconText = null, string actionText = null, float posX = 0, float posY = 0)
+    {
+        uiMouseOverItemDescription.SetActive(active);
+        if(active)
+        {
+            Vector3 position = new Vector3(posX, posY);
+            uiMouseOverItemDescription.transform.position = position;
+            mouseOverIconText.text = iconText;
+            mouseOverActionText.text = actionText;
+        }
     }
 
     public Inventory3DSlot GetInventorySlot(Vector2 mousePosition)
