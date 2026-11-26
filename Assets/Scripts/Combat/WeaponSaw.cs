@@ -20,6 +20,9 @@ public class WeaponSaw : WeaponBase
     [SerializeField] private GameObject hitEffectPrefab;
     [SerializeField] private float hitEffectLifeTime = 1f;
 
+    [SerializeField] private AudioSource loopSource;
+    [SerializeField] private SfxType hitSfx = SfxType.None;
+
     private void Awake()
     {
         bladeBaseScale = blade.localScale;                    // 원래 크기 기억
@@ -36,6 +39,12 @@ public class WeaponSaw : WeaponBase
                 target.TakeDamage(weaponDamage);
 
             SpawnHitEffect(hit);
+            
+        }
+
+        if(hits.Length > 0)
+        {
+            PlayHitSound();
         }
 
 
@@ -47,13 +56,22 @@ public class WeaponSaw : WeaponBase
 
         if (isHolding)
         {
+
             blade.Rotate(0f, rotateSpeed * Time.deltaTime, 0f);   // Y축 회전
             float pulse = 1f + Mathf.PingPong(Time.time * pulseSpeed, pulseAmount);   // 1.0 ~ 1.1
             blade.localScale = bladeBaseScale * pulse;
+
+            if (loopSource != null && !loopSource.isPlaying)
+            {
+                loopSource.Play();
+            }
         }
         else
         {
             blade.localScale = bladeBaseScale;
+
+            if (loopSource != null && loopSource.isPlaying)
+                loopSource.Stop();                         // 떼면 멈춤
         }
             
     }
@@ -72,6 +90,14 @@ public class WeaponSaw : WeaponBase
         GameObject fx = Instantiate(hitEffectPrefab, hitPoint, Quaternion.LookRotation(dir)); //!@#
         Destroy(fx, hitEffectLifeTime);
     }
+
+
+    private void PlayHitSound()
+    {
+        if (hitSfx == SfxType.None) return;                  // 설정 안 했으면 무시
+        SoundManager.Instance.PlaySFX(hitSfx);
+    }
+
 
     private void OnDrawGizmosSelected()
     {

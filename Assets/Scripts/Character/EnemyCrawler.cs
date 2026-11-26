@@ -6,6 +6,8 @@ public class EnemyCrawler : CharacterEnemy
     [SerializeField] private GameObject hitEffect;
     [SerializeField] private float hitEffectLifeTime = 0.5f;
 
+    [SerializeField] private SfxType shootSfx = SfxType.None;
+    [SerializeField] private SfxType hitSfx = SfxType.None;
     protected override void Attack()
     {
         if (target == null) return;
@@ -14,6 +16,7 @@ public class EnemyCrawler : CharacterEnemy
         float dist = Vector3.Distance(transform.position, target.position);
         if (dist > hitRange) return;
 
+        PlayShootSound();
         // 타겟에게 IDamageable 인터페이스가 있다면 데미지 전달
         IDamageable damageable = target.GetComponentInParent<IDamageable>();
         if (damageable != null)
@@ -28,6 +31,7 @@ public class EnemyCrawler : CharacterEnemy
     {
         if (hitEffect == null) return;
 
+        PlayHitSound();
         // 맞은 위치: 플레이어 콜라이더 표면 중 적과 가장 가까운 점
         Collider targetCol = target.GetComponent<Collider>();
         Vector3 hitPoint = targetCol != null
@@ -42,6 +46,19 @@ public class EnemyCrawler : CharacterEnemy
         Destroy(fx, hitEffectLifeTime);
     }
 
+
+
+    private void PlayShootSound()
+    {
+        if (shootSfx == SfxType.None) return;                  // 설정 안 했으면 무시
+        SoundManager.Instance.PlaySFX(shootSfx);
+    }
+
+    private void PlayHitSound()
+    {
+        if (hitSfx == SfxType.None) return;                  // 설정 안 했으면 무시
+        SoundManager.Instance.PlaySFX(hitSfx);
+    }
     protected virtual void OnDrawGizmosSelected()
     {
         // 추적 범위
