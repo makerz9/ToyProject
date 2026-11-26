@@ -4,6 +4,10 @@ using System.Collections;
 
 public class EnemySpawner : MonoBehaviour
 {
+    public Camera playerCamera;
+    public Transform playerTransform;
+    public StageManager stageManager;
+    public GameManager gameManager;
     public CharacterEnemy[] enemyPrefab;
     public Transform[] spawnPoints;
 
