@@ -3,13 +3,41 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    public bool IsModifyMode { get; private set; }
+    public static GameManager Instance { get; private set; }
+    
+    private bool isModifyMode;
+    public bool IsModifyMode
+    {
+        get => isModifyMode;
+        private set
+        {
+            isModifyMode = value;
+            if(isModifyMode)
+            {
+                Time.timeScale = 0f;
+            }
+            else
+            {
+                Time.timeScale = 1f;
+            }
+        }
+    }
     [SerializeField] private EnemySpawner enemySpawner;
     private EquipmentSpawner equipmentSpawner;
     private Transform playerTransform;  // 플레이어 주면 아이템 생성을 위한 임시변수.
 
     private List<GameObject> itemList;
 
+    private void Awake()
+    {
+        if(Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+    }
+    
     private void Start()
     {
         equipmentSpawner = GetComponent<EquipmentSpawner>();

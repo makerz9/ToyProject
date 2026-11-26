@@ -317,8 +317,6 @@ public abstract class CharacterEnemy : CharacterBase
         Attack();
     }
 
-
-
     public virtual void OnAnimationAttackEnd()
     {
         enemyAnimator.SetBool(IdAttack, false);
