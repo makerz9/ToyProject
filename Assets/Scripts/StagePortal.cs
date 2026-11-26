@@ -109,6 +109,8 @@ public class StagePortal : MonoBehaviour
         // 포탈은 다음 클리어 때 다시 열릴 수 있도록 숨김
         isPlayerOnPortal = false;
         gameObject.SetActive(false);
+
+        GameManager.Instance.SetEnemySpawnerBeginStage(currentStageIndex);
     }
 
     private void ApplyStageVisibility()

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -145,7 +146,7 @@ public class EnemySpawner : MonoBehaviour
         CharacterEnemy[] activePrefabs = GetCurrentStagePrefabs();
         if (activePrefabs == null || activePrefabs.Length == 0) return;
 
-        for (int i = 0; i < count; i++)
+        while(enemies.Count < count)
         {
             CharacterEnemy chosenPrefab = activePrefabs[UnityEngine.Random.Range(0, activePrefabs.Length)];
             CreateEnemy(chosenPrefab);

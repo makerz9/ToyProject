@@ -98,4 +98,9 @@ public class GameManager : MonoBehaviour
 
         itemList.Clear();
     }
+
+    public void SetEnemySpawnerBeginStage(int stageIndex)
+    {
+        enemySpawner.BeginStage(stageIndex);
+    }
 }
