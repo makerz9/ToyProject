@@ -10,6 +10,8 @@ public class UIManager : MonoBehaviour
     [SerializeField] private Image hpBar;
     [SerializeField] private TMP_Text hpText;
     [SerializeField] private GameObject uiModifyMode;
+    [SerializeField] private GameObject uiSelectedItemDescription;
+    [SerializeField] private TMP_Text descriptionText;
 
     [SerializeField] private Inventory3DSlot[] inventorySlots;
     [SerializeField] private RectTransform[] inventoryAreas;
@@ -37,6 +39,12 @@ public class UIManager : MonoBehaviour
         uiModifyMode.SetActive(active);
     }
 
+    public void SetItemDiscription(bool active, string name = null, string attackType = null, string damage = null)
+    {
+        uiSelectedItemDescription.SetActive(active);
+        descriptionText.text = $"Name: {name}\nType: {attackType}\nDamage: {damage}";
+    }
+
     public Inventory3DSlot GetInventorySlot(Vector2 mousePosition)
     {
         foreach (Inventory3DSlot slot in inventorySlots)
@@ -56,14 +64,9 @@ public class UIManager : MonoBehaviour
         {
             Canvas canvas = inventoryArea.GetComponentInParent<Canvas>();
 
-            Camera uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay
-                ? null
-                : canvas.worldCamera;
+            Camera uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
 
-            if (RectTransformUtility.RectangleContainsScreenPoint(
-                inventoryArea,
-                mousePosition,
-                uiCamera))
+            if (RectTransformUtility.RectangleContainsScreenPoint(inventoryArea, mousePosition, uiCamera))
             {
                 return true;
             }

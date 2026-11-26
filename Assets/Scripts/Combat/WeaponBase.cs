@@ -10,6 +10,11 @@ public abstract class WeaponBase : MonoBehaviour
     [SerializeField] protected float weaponDamage;
     [SerializeField] protected float weaponAttackInterval;
 
+    public string WeaponName => weaponName;
+    public WeaponType WeaponType => weaponType;
+    public float WeaponDamage => weaponDamage;
+    public float WeaponAttackInterval => weaponAttackInterval;
+
     protected bool isHolding;  // 지금 공격 버튼 누르는 중?
 
 
