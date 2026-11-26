@@ -111,7 +111,7 @@ public class PlayerEquipment : MonoBehaviour
                 if (!isModifyMode)
                 {
                     state = EquipmentModifyState.None;
-                    UIManager.Instance.SetMouseOverDiscription(false);
+                    // UIManager.Instance.SetMouseOverDiscription(false);
                 }
                 else if (mouseDown)
                 {
