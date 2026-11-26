@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class PlayerEquipment : MonoBehaviour
@@ -26,6 +27,36 @@ public class PlayerEquipment : MonoBehaviour
     private EquipmentModifyState state = EquipmentModifyState.None;
 
     private GameObject selectedObject;
+    public GameObject SelectedObject
+    {
+        get => selectedObject;
+        set
+        {
+            selectedObject = value;
+
+            if (value == null)
+            {
+                UIManager.Instance.SetItemDiscription(false);
+            }
+            else
+            {
+                selectedObject = value;
+                
+                WeaponBase weapon = selectedObject.GetComponent<WeaponBase>();
+                if(weapon == null)
+                {
+                    Debug.Log("noWeaponBase");
+                    return;
+                }
+
+                UIManager.Instance.SetItemDiscription(
+                true,
+                weapon.WeaponName,
+                Convert.ToString(weapon.WeaponType),
+                Convert.ToString(weapon.WeaponDamage));
+            }
+        }
+    }
     private GameObject currentEquipmentPoint;
     private Inventory3DSlot sourceInventorySlot;
 
@@ -69,8 +100,11 @@ public class PlayerEquipment : MonoBehaviour
             case EquipmentModifyState.None:
                 if (isModifyMode)
                 {
-                    state = EquipmentModifyState.Modify;
                     characterPlayer.transform.rotation = Quaternion.identity;
+
+                    Physics.SyncTransforms();
+
+                    state = EquipmentModifyState.Modify;
                 }
                 break;
             case EquipmentModifyState.Modify:
@@ -127,6 +161,8 @@ public class PlayerEquipment : MonoBehaviour
         
         Ray ray = mainCamera.ScreenPointToRay(Input.mousePosition);
 
+        Physics.SyncTransforms();
+        
         RaycastHit[] hits = Physics.RaycastAll(
             ray,
             Mathf.Infinity,
@@ -156,40 +192,44 @@ public class PlayerEquipment : MonoBehaviour
             return;
         }
 
-        selectedObject = equipment;
+        SelectedObject = equipment;
+
 
         SaveOriginalTransform();
 
         sourceInventorySlot = null;
 
-        dragHeight = selectedObject.transform.position.y;
-        dragRotation = selectedObject.transform.rotation;
+        dragHeight = SelectedObject.transform.position.y;
+        dragRotation = SelectedObject.transform.rotation;
 
         Plane plane = new Plane(Vector3.up, new Vector3(0f, dragHeight, 0f));
 
         if (plane.Raycast(ray, out float distance))
         {
-            dragOffset = selectedObject.transform.position - ray.GetPoint(distance);
+            dragOffset = SelectedObject.transform.position - ray.GetPoint(distance);
         }
         else
         {
             dragOffset = Vector3.zero;
         }
 
-        selectedObject.transform.SetParent(null, true);
+        SelectedObject.transform.SetParent(null, true);
 
-        dragRotation = selectedObject.transform.rotation;
-        dragScale = selectedObject.transform.lossyScale;
+        dragRotation = SelectedObject.transform.rotation;
+        dragScale = SelectedObject.transform.lossyScale;
 
-        currentEquipmentPoint = null;
+        bool fromPoint = originalParent != null &&
+                 System.Array.IndexOf(equipmentPoints, originalParent.gameObject) >= 0;
+        currentEquipmentPoint = fromPoint ? originalParent.gameObject : null;
+
         state = EquipmentModifyState.Drag;
     }
 
     private void SelectInventoryEquipment(Inventory3DSlot slot)
     {
-        selectedObject = slot.StoredEquipment;
+        SelectedObject = slot.StoredEquipment;
 
-        if (selectedObject == null)
+        if (SelectedObject == null)
         {
             return;
         }
@@ -200,18 +240,18 @@ public class PlayerEquipment : MonoBehaviour
 
         slot.Take();
 
-        selectedObject.transform.SetParent(null, true);
-        selectedObject.SetActive(true);
+        SelectedObject.transform.SetParent(null, true);
+        SelectedObject.SetActive(true);
 
         dragHeight = inventoryDragHeight;
         dragOffset = Vector3.zero;
 
-        dragRotation = selectedObject.transform.rotation;
-        dragScale = selectedObject.transform.lossyScale;
+        dragRotation = SelectedObject.transform.rotation;
+        dragScale = SelectedObject.transform.lossyScale;
 
         if (TryGetDragPosition(out Vector3 position))
         {
-            selectedObject.transform.position = position;
+            SelectedObject.transform.position = position;
         }
 
         currentEquipmentPoint = null;
@@ -220,10 +260,10 @@ public class PlayerEquipment : MonoBehaviour
 
     private void SaveOriginalTransform()
     {
-        originalParent = selectedObject.transform.parent;
-        originalLocalPosition = selectedObject.transform.localPosition;
-        originalLocalRotation = selectedObject.transform.localRotation;
-        originalLocalScale = selectedObject.transform.localScale;
+        originalParent = SelectedObject.transform.parent;
+        originalLocalPosition = SelectedObject.transform.localPosition;
+        originalLocalRotation = SelectedObject.transform.localRotation;
+        originalLocalScale = SelectedObject.transform.localScale;
     }
 
     private bool TryGetDragPosition(out Vector3 position)
@@ -238,7 +278,7 @@ public class PlayerEquipment : MonoBehaviour
             return true;
         }
 
-        position = selectedObject.transform.position;
+        position = SelectedObject.transform.position;
         return false;
     }
 
@@ -248,14 +288,16 @@ public class PlayerEquipment : MonoBehaviour
         {
             return;
         }
-        
+
+        GameObject previousPoint = currentEquipmentPoint;
+
         dragPosition.y = 0.5f;
 
         if (UIManager.Instance.IsPointerOverInventory(Input.mousePosition))
         {
             currentEquipmentPoint = null;
 
-            selectedObject.transform.SetPositionAndRotation(dragPosition, dragRotation);
+            SelectedObject.transform.SetPositionAndRotation(dragPosition, dragRotation);
 
             return;
         }
@@ -264,20 +306,31 @@ public class PlayerEquipment : MonoBehaviour
 
         if (currentEquipmentPoint != null)
         {
-            selectedObject.transform.SetPositionAndRotation(
+            SelectedObject.transform.SetPositionAndRotation(
                 currentEquipmentPoint.transform.position,
                 currentEquipmentPoint.transform.rotation
             );
         }
         else
         {
-            selectedObject.transform.SetPositionAndRotation(dragPosition, dragRotation);
+            SelectedObject.transform.SetPositionAndRotation(dragPosition, dragRotation);
         }
+
+        if (previousPoint != currentEquipmentPoint)                     // 값이 바뀐 순간만
+            OnSnapChanged(currentEquipmentPoint);
+    }
+
+    private void OnSnapChanged(GameObject newPoint)
+    {
+        if (!selectedObject.TryGetComponent(out WeaponBase weapon)) return;
+
+        if (newPoint != null) weapon.OnAttached();           // 붙음
+        else weapon.OnDetached();           // 떨어짐
     }
 
     private GameObject FindEquipmentPoint(Vector3 dragPosition)
     {
-        BoxCollider box = selectedObject.GetComponent<BoxCollider>();
+        BoxCollider box = SelectedObject.GetComponent<BoxCollider>();
 
         if (box == null)
         {
@@ -357,7 +410,7 @@ public class PlayerEquipment : MonoBehaviour
 
         // 이미 다른 장비가 장착된 지점은 제외
         if (equipments[index] != null &&
-            equipments[index] != selectedObject)
+            equipments[index] != SelectedObject)
         {
             return false;
         }
@@ -402,6 +455,9 @@ public class PlayerEquipment : MonoBehaviour
 
     private void DropEquipment()
     {
+        // 함수들이 selectedObject를 비우기 전에, 무기를 먼저 꺼내 두기
+        selectedObject.TryGetComponent(out WeaponBase weapon);
+
         Vector2 mousePosition = Input.mousePosition;
         Inventory3DSlot slot = UIManager.Instance.GetInventorySlot(mousePosition);
 
@@ -429,7 +485,9 @@ public class PlayerEquipment : MonoBehaviour
         {
             dragPosition.y = 0.5f;
             GameObject targetPoint = FindEquipmentPoint(dragPosition);
+
             
+
             if (targetPoint != null)
             {
                 EquipObject(targetPoint);
@@ -448,7 +506,7 @@ public class PlayerEquipment : MonoBehaviour
 
     private void StoreEquipment(Inventory3DSlot slot)
     {
-        if (!slot.Store(selectedObject))
+        if (!slot.Store(SelectedObject))
         {
             RestoreEquipment();
             return;
@@ -456,10 +514,10 @@ public class PlayerEquipment : MonoBehaviour
 
         RemoveEquippedReference();
 
-        characterPlayer.GameManager.RemoveMapItems(selectedObject);
+        characterPlayer.GameManager.RemoveMapItems(SelectedObject);
 
-        selectedObject.transform.SetParent(equipmentStorage, true);
-        selectedObject.SetActive(false);
+        SelectedObject.transform.SetParent(equipmentStorage, true);
+        SelectedObject.SetActive(false);
 
         ClearSelection();
     }
@@ -476,14 +534,14 @@ public class PlayerEquipment : MonoBehaviour
 
         RemoveEquippedReference();
 
-        selectedObject.transform.SetParent(targetPoint.transform, true);
+        SelectedObject.transform.SetParent(targetPoint.transform, true);
 
-        selectedObject.transform.localPosition = Vector3.zero;
-        selectedObject.transform.localRotation = Quaternion.identity;
+        SelectedObject.transform.localPosition = Vector3.zero;
+        SelectedObject.transform.localRotation = Quaternion.identity;
 
-        equipments[targetIndex] = selectedObject;
+        equipments[targetIndex] = SelectedObject;
 
-        characterPlayer.GameManager.RemoveMapItems(selectedObject);
+        characterPlayer.GameManager.RemoveMapItems(SelectedObject);
 
         ClearSelection();
     }
@@ -492,11 +550,11 @@ public class PlayerEquipment : MonoBehaviour
     {
         RemoveEquippedReference();
 
-        selectedObject.transform.SetParent(null, true);
+        SelectedObject.transform.SetParent(null, true);
 
-        selectedObject.transform.SetPositionAndRotation(position, dragRotation);
+        SelectedObject.transform.SetPositionAndRotation(position, dragRotation);
 
-        characterPlayer.GameManager.AddMapItems(selectedObject);
+        characterPlayer.GameManager.AddMapItems(SelectedObject);
 
         ClearSelection();
     }
@@ -505,7 +563,7 @@ public class PlayerEquipment : MonoBehaviour
     {
         for (int i = 0; i < equipments.Length; i++)
         {
-            if (equipments[i] == selectedObject)
+            if (equipments[i] == SelectedObject)
             {
                 equipments[i] = null;
                 break;
@@ -515,22 +573,22 @@ public class PlayerEquipment : MonoBehaviour
 
     private void RestoreEquipment()
     {
-        if (selectedObject == null)
+        if (SelectedObject == null)
         {
             return;
         }
 
-        selectedObject.transform.SetParent(originalParent, false);
+        SelectedObject.transform.SetParent(originalParent, false);
 
-        selectedObject.transform.localPosition = originalLocalPosition;
-        selectedObject.transform.localRotation = originalLocalRotation;
-        selectedObject.transform.localScale = originalLocalScale;
+        SelectedObject.transform.localPosition = originalLocalPosition;
+        SelectedObject.transform.localRotation = originalLocalRotation;
+        SelectedObject.transform.localScale = originalLocalScale;
 
         if (sourceInventorySlot != null)
         {
-            if (sourceInventorySlot.Store(selectedObject))
+            if (sourceInventorySlot.Store(SelectedObject))
             {
-                selectedObject.SetActive(false);
+                SelectedObject.SetActive(false);
             }
             else
             {
@@ -543,7 +601,7 @@ public class PlayerEquipment : MonoBehaviour
 
     private void ClearSelection()
     {
-        selectedObject = null;
+        SelectedObject = null;
         currentEquipmentPoint = null;
         sourceInventorySlot = null;
         originalParent = null;

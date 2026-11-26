@@ -9,6 +9,12 @@ public abstract class WeaponBase : MonoBehaviour
     [SerializeField] protected WeaponType weaponType;
     [SerializeField] protected float weaponDamage;
     [SerializeField] protected float weaponAttackInterval;
+    [SerializeField] protected ParticleSystem settingParticle;
+
+    public string WeaponName => weaponName;
+    public WeaponType WeaponType => weaponType;
+    public float WeaponDamage => weaponDamage;
+    public float WeaponAttackInterval => weaponAttackInterval;
 
     protected bool isHolding;  // 지금 공격 버튼 누르는 중?
 
@@ -74,5 +80,25 @@ public abstract class WeaponBase : MonoBehaviour
     public void SetHolding(bool holding)
     {
         isHolding = holding;
+    }
+
+
+    public virtual void OnAttached()
+    {
+        SettingEffect();
+    }
+    public virtual void OnDetached()
+    {
+        SettingEffect();
+    }
+
+    protected void SettingEffect()
+    {
+        if (settingParticle != null)
+        {
+            // 이전 이펙트가 남아 있어도 처음부터 다시 터지게
+            settingParticle.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            settingParticle.Play();
+        }
     }
 }
