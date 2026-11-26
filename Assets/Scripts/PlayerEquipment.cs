@@ -100,8 +100,11 @@ public class PlayerEquipment : MonoBehaviour
             case EquipmentModifyState.None:
                 if (isModifyMode)
                 {
-                    state = EquipmentModifyState.Modify;
                     characterPlayer.transform.rotation = Quaternion.identity;
+
+                    Physics.SyncTransforms();
+
+                    state = EquipmentModifyState.Modify;
                 }
                 break;
             case EquipmentModifyState.Modify:
@@ -158,6 +161,8 @@ public class PlayerEquipment : MonoBehaviour
         
         Ray ray = mainCamera.ScreenPointToRay(Input.mousePosition);
 
+        Physics.SyncTransforms();
+        
         RaycastHit[] hits = Physics.RaycastAll(
             ray,
             Mathf.Infinity,
