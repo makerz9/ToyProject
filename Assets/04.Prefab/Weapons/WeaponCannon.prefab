@@ -134,7 +134,7 @@ GameObject:
   - component: {fileID: -5464807756579197198}
   - component: {fileID: 7121362389697610660}
   - component: {fileID: 6783769362780310494}
-  m_Layer: 6
+  m_Layer: 11
   m_Name: WeaponCannon
   m_TagString: Equipment
   m_Icon: {fileID: 0}
@@ -157,6 +157,7 @@ Transform:
   - {fileID: 2896657353491984399}
   - {fileID: 4685266501964584159}
   - {fileID: 7788247920957285338}
+  - {fileID: 4646017272985045068}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &-5464807756579197198
@@ -198,6 +199,7 @@ MonoBehaviour:
   weaponType: 1
   weaponDamage: 30
   weaponAttackInterval: 1
+  settingParticle: {fileID: 1817813847825412002}
   projectilePrefab: {fileID: 2301730367917979950, guid: a3b090f77886a9942ac1edc994c99c00, type: 3}
   muzzle: {fileID: 7788247920957285338}
   muzzleFX: {fileID: 6469577707871459113}
@@ -370,4 +372,71 @@ ParticleSystem:
 Transform:
   m_CorrespondingSourceObject: {fileID: 7192262199875209044, guid: 31ce7d31f81d02844aa569d0adb9450b, type: 3}
   m_PrefabInstance: {fileID: 4186239858363525507}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &9204207986622155356
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1170600117834120875}
+    m_Modifications:
+    - target: {fileID: 4594254901205729808, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4594254901205729808, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4594254901205729808, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4594254901205729808, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 4594254901205729808, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 4594254901205729808, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4594254901205729808, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4594254901205729808, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 4594254901205729808, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4594254901205729808, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6827243549828989991, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+      propertyPath: m_Name
+      value: WeaponSetDust
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+--- !u!198 &1817813847825412002 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 7386403073469851134, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+  m_PrefabInstance: {fileID: 9204207986622155356}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4646017272985045068 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4594254901205729808, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+  m_PrefabInstance: {fileID: 9204207986622155356}
   m_PrefabAsset: {fileID: 0}

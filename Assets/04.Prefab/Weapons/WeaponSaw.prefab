@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: -8838881855670560775}
   - component: {fileID: 7884841345400549634}
   - component: {fileID: 8994178480433323829}
-  m_Layer: 6
+  m_Layer: 11
   m_Name: WeaponSaw
   m_TagString: Equipment
   m_Icon: {fileID: 0}
@@ -33,6 +33,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1676572573049166160}
+  - {fileID: 528063885073673381}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &-8838881855670560775
@@ -74,6 +75,7 @@ MonoBehaviour:
   weaponType: 0
   weaponDamage: 30
   weaponAttackInterval: 0.25
+  settingParticle: {fileID: 6780128859392461643}
   blade: {fileID: 6810840095164559569}
   rotateSpeed: 1440
   range: 0.8
@@ -515,3 +517,70 @@ Transform:
   - {fileID: 2053306146551583593}
   m_Father: {fileID: 1472860871183214194}
   m_LocalEulerAnglesHint: {x: -90, y: 90, z: 0}
+--- !u!1001 &4077478619682729653
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1472860871183214194}
+    m_Modifications:
+    - target: {fileID: 4594254901205729808, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4594254901205729808, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4594254901205729808, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4594254901205729808, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 4594254901205729808, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 4594254901205729808, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4594254901205729808, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4594254901205729808, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 4594254901205729808, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4594254901205729808, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6827243549828989991, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+      propertyPath: m_Name
+      value: WeaponSetDust
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+--- !u!4 &528063885073673381 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4594254901205729808, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+  m_PrefabInstance: {fileID: 4077478619682729653}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &6780128859392461643 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 7386403073469851134, guid: 6bf405868ff7f6544be1bca86db7ffd3, type: 3}
+  m_PrefabInstance: {fileID: 4077478619682729653}
+  m_PrefabAsset: {fileID: 0}
