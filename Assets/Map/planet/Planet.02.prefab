@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7723427450579432283}
   - component: {fileID: 5372866649627438128}
   - component: {fileID: 4504629504880641351}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Planet.02
   m_TagString: Untagged
   m_Icon: {fileID: 0}

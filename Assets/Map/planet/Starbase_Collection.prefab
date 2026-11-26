@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4270193022946113541}
   - component: {fileID: 1766417303389904566}
   - component: {fileID: 1448067307895104958}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Starbase_Collection
   m_TagString: Untagged
   m_Icon: {fileID: 0}

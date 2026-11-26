@@ -168,6 +168,7 @@ MonoBehaviour:
   weaponDamage: 20
   weaponAttackInterval: 2
   settingParticle: {fileID: 6964596652559895748}
+  setSfx: 10
   radius: 0.25
   muzzle: {fileID: 2081233644644113490}
   range: 40
@@ -178,6 +179,8 @@ MonoBehaviour:
   effectLifeTime: 2
   hitEffectPrefab: {fileID: 8713368044262814423, guid: b261ecba88ad9b9499cc4f8adb698efc, type: 3}
   hitEffectLifeTime: 1
+  shootSfx: 5
+  hitSfx: 6
 --- !u!114 &-8788625897933229765
 MonoBehaviour:
   m_ObjectHideFlags: 0

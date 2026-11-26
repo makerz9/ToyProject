@@ -4,6 +4,7 @@ public class CharacterPlayer : CharacterBase
 {
     public float MoveSpeed => moveSpeed;
     public GameManager GameManager => gameManager;
+
     
     public PlayerTableSO playerTable;
 
@@ -33,6 +34,8 @@ public class CharacterPlayer : CharacterBase
 
     public override void Die()
     {
+        UIManager.Instance?.OnGameOver();
         gameObject.SetActive(false);
+        
     }
 }

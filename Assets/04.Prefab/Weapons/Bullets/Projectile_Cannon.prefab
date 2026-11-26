@@ -139,11 +139,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
   speed: 20
-  lifeTime: 3
+  lifeTime: 1
   damage: 0
   trail: {fileID: 2375817600166975328}
   hitEffectPrefab: {fileID: 182586956997237536, guid: 991c7da0f5e9b7c458dc2c1dfa56767c, type: 3}
   hitEffectLifeTime: 1
+  shootSfx: 3
+  hitSfx: 4
 --- !u!136 &7341748513770093316
 CapsuleCollider:
   m_ObjectHideFlags: 0
