@@ -32,7 +32,9 @@ public class PlayerEquipment : MonoBehaviour
         get => selectedObject;
         set
         {
-            if(value == null)
+            selectedObject = value;
+
+            if (value == null)
             {
                 UIManager.Instance.SetItemDiscription(false);
             }

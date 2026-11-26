@@ -178,6 +178,15 @@ public abstract class CharacterEnemy : CharacterBase
         }
     }
 
+    private void ModifyMode()
+    {
+        if (agent != null && agent.isOnNavMesh)
+        {
+            CurrentStates = States.ModifyMode;
+            agent.velocity = Vector3.zero;
+        }
+    }
+
     public override void TakeDamage(float damage)
     {
         if (currentStates == States.Die) return;
