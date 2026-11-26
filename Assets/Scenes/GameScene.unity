@@ -24581,8 +24581,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
   hpBar: {fileID: 1499463951}
-  hpText: {fileID: 1499463950}
   hpDelayBar: {fileID: 1499463952}
+  hpText: {fileID: 1499463950}
   uiModifyMode: {fileID: 442431127}
   uiSelectedItemDescription: {fileID: 287848643}
   descriptionText: {fileID: 960220912}
@@ -30133,10 +30133,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1883869621000717874, guid: 52151c4dd8f9bed4e934a4501e380ddc, type: 3}
-      propertyPath: m_Constraints
-      value: 116
-      objectReference: {fileID: 0}
     - target: {fileID: 2808348908724646665, guid: 52151c4dd8f9bed4e934a4501e380ddc, type: 3}
       propertyPath: m_Name
       value: Player
@@ -30145,10 +30141,6 @@ PrefabInstance:
       propertyPath: mainCamera
       value: 
       objectReference: {fileID: 1473719547}
-    - target: {fileID: 4659441776273906672, guid: 52151c4dd8f9bed4e934a4501e380ddc, type: 3}
-      propertyPath: m_IsTrigger
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 7308528232458585163, guid: 52151c4dd8f9bed4e934a4501e380ddc, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -30188,10 +30180,6 @@ PrefabInstance:
     - target: {fileID: 7308528232458585163, guid: 52151c4dd8f9bed4e934a4501e380ddc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8753342783528344196, guid: 52151c4dd8f9bed4e934a4501e380ddc, type: 3}
-      propertyPath: m_IsTrigger
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8774653643420249680, guid: 52151c4dd8f9bed4e934a4501e380ddc, type: 3}
       propertyPath: mainCamera
@@ -108870,6 +108858,7 @@ MonoBehaviour:
   - {fileID: 6840700517344034449, guid: 6cc66f0e5e8f7b7458847297c59c3bc1, type: 3}
   - {fileID: 2143050343510942991, guid: 14b4c87601f97774b8259a8d02008516, type: 3}
   - {fileID: 436322515040058559, guid: 4b5c7e73402af51499a2b319d6f3088c, type: 3}
+  - {fileID: 2143050343510942991, guid: 88f55f6d17e7fec448d188494eecd855, type: 3}
 --- !u!1001 &2031818577
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -34,3 +34,8 @@ MonoBehaviour:
     type: 1
     damage: 20
     attackInterval: 2
+  - id: 3004
+    name: MachineGun
+    type: 1
+    damage: 5
+    attackInterval: 0.1
