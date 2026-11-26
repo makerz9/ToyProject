@@ -9,7 +9,13 @@ public class UIManager : MonoBehaviour
     public static UIManager Instance { get; private set; }
 
     [SerializeField] private Image hpBar;
+    [SerializeField] private Image hpDelayBar;          // 뒤따라가는 바
     [SerializeField] private TMP_Text hpText;
+
+    private float delayWait = 0.25f;   // 기다리는 시간
+    private float delayFollow = 0.25f; // 따라가는 시간
+
+    private Coroutine delayRoutine;
 
     [SerializeField] private GameObject uiModifyMode;
     [SerializeField] private GameObject uiSelectedItemDescription;
@@ -50,10 +56,39 @@ public class UIManager : MonoBehaviour
     public void UpdateHP(float current, float max)
     {
         hpText.text = $"{current}/{max}";
-        if(hpBar != null)
+        float target = current / max;
+
+        if (hpBar != null)
+            hpBar.fillAmount = target;                  // 앞 바: 즉시
+
+        if (hpDelayBar == null) return;
+
+        // 회복이거나 처음 세팅이면 뒤 바도 즉시 맞춤
+        if (target >= hpDelayBar.fillAmount)
         {
-            hpBar.fillAmount = current / max;
+            hpDelayBar.fillAmount = target;
+            return;
         }
+
+        // 맞았으면: 이전 따라가기 멈추고 새로 시작
+        if (delayRoutine != null) StopCoroutine(delayRoutine);
+        delayRoutine = StartCoroutine(FollowDelayBar(target));
+    }
+
+    private IEnumerator FollowDelayBar(float target)
+    {
+        yield return new WaitForSeconds(delayWait);       // 0.25초 대기
+
+        float start = hpDelayBar.fillAmount;
+        float t = 0f;
+        while (t < delayFollow)
+        {
+            t += Time.deltaTime;
+            hpDelayBar.fillAmount = Mathf.Lerp(start, target, t / delayFollow);
+            yield return null;
+        }
+        hpDelayBar.fillAmount = target;
+        delayRoutine = null;
     }
 
     public void SetModifyActive(bool active)
