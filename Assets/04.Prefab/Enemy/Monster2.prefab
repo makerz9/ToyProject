@@ -447,6 +447,8 @@ MonoBehaviour:
   characterName: 
   maxHp: 0
   moveSpeed: 0
+  dieEffect: {fileID: 5097023474889445906, guid: e482695bc565d3c4da9a4c019a9a70d3, type: 3}
+  dieEffectLifeTime: 2
   enemyTable: {fileID: 11400000, guid: 691da75e6819f9f4da8f342b55459115, type: 2}
   damage: 0
   attackInterval: 0
@@ -455,13 +457,18 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   traceDistance: 10
-  attackDistance: 3
-  enemyCollider: {fileID: 0}
+  attackDistance: 2
+  enemyCollider: {fileID: 2501497239710089050}
   hitClip: {fileID: 0}
   deathClip: {fileID: 0}
   OnDead:
     m_PersistentCalls:
       m_Calls: []
+  hitColor: {r: 1, g: 0, b: 0, a: 1}
+  hitFlashTime: 0.5
+  hitRange: 2.5
+  hitEffect: {fileID: 4814770961617782853, guid: d2398e768dddecb4a9e6196517317a20, type: 3}
+  hitEffectLifeTime: 0.5
 --- !u!1 &4176593694677813135
 GameObject:
   m_ObjectHideFlags: 0
