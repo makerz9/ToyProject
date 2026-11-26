@@ -248,6 +248,8 @@ public class PlayerEquipment : MonoBehaviour
         {
             return;
         }
+        
+        dragPosition.y = 0.5f;
 
         if (UIManager.Instance.IsPointerOverInventory(Input.mousePosition))
         {
@@ -425,6 +427,7 @@ public class PlayerEquipment : MonoBehaviour
 
         if (TryGetDragPosition(out Vector3 dragPosition))
         {
+            dragPosition.y = 0.5f;
             GameObject targetPoint = FindEquipmentPoint(dragPosition);
             
             if (targetPoint != null)
