@@ -24585,6 +24585,9 @@ MonoBehaviour:
   uiModifyMode: {fileID: 442431127}
   uiSelectedItemDescription: {fileID: 287848643}
   descriptionText: {fileID: 960220912}
+  uiMouseOverItemDescription: {fileID: 933057265}
+  mouseOverIconText: {fileID: 794591294}
+  mouseOverActionText: {fileID: 730900633}
   inventorySlots:
   - {fileID: 1425999348}
   - {fileID: 100995400}
@@ -39329,6 +39332,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5521161528343816593, guid: 40eef8e8ad2ef754e8ff32abf724db72, type: 3}
   m_PrefabInstance: {fileID: 729903247}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &730900633 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4955671609771260127, guid: 3c0bbbf09337c2d44a41065a73f81246, type: 3}
+  m_PrefabInstance: {fileID: 442431125}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!4 &731206696 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5521161528343816593, guid: 40eef8e8ad2ef754e8ff32abf724db72, type: 3}
@@ -41717,6 +41731,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5521161528343816593, guid: 40eef8e8ad2ef754e8ff32abf724db72, type: 3}
   m_PrefabInstance: {fileID: 791199782}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &794591294 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3187042250700062414, guid: 3c0bbbf09337c2d44a41065a73f81246, type: 3}
+  m_PrefabInstance: {fileID: 442431125}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!4 &796211419 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5521161528343816593, guid: 40eef8e8ad2ef754e8ff32abf724db72, type: 3}
@@ -49228,6 +49253,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 5521161528343816593, guid: 40eef8e8ad2ef754e8ff32abf724db72, type: 3}
   m_PrefabInstance: {fileID: 931956104}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &933057265 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7863551181374024994, guid: 3c0bbbf09337c2d44a41065a73f81246, type: 3}
+  m_PrefabInstance: {fileID: 442431125}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &934046058 stripped
 Transform:
