@@ -660,6 +660,8 @@ MonoBehaviour:
   characterName: SpaceShip
   maxHp: 100
   moveSpeed: 5
+  dieEffect: {fileID: 0}
+  dieEffectLifeTime: 2
   playerTable: {fileID: 11400000, guid: b30ed3756cf4c73498b1be409cdc27da, type: 2}
 --- !u!114 &805609240
 MonoBehaviour:
@@ -713,6 +715,11 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  equipmentStorage: {fileID: 0}
+  inventoryDragHeight: 1
+  snapPadding: 0.1
+  snapReleasePadding: 0.2
+  allowMapDrop: 1
 --- !u!54 &805609243
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1838,6 +1845,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9916aa42c565d043902c0c49b611d23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  enemySpawner: {fileID: 1689597451}
 --- !u!4 &2031598750
 Transform:
   m_ObjectHideFlags: 0

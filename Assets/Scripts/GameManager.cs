@@ -4,6 +4,7 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     public bool IsModifyMode { get; private set; }
+    [SerializeField] private EnemySpawner enemySpawner;
     private EquipmentSpawner equipmentSpawner;
     private Transform playerTransform;  // 플레이어 주면 아이템 생성을 위한 임시변수.
 
@@ -21,7 +22,7 @@ public class GameManager : MonoBehaviour
 
     private void Update() // 아이템 생성 테스트용
     {
-        if(Input.GetKeyDown(KeyCode.C))
+        if (Input.GetKeyDown(KeyCode.C))
         {
             StageClear();
         }
@@ -31,6 +32,10 @@ public class GameManager : MonoBehaviour
     {
         IsModifyMode = modifyMode;
         UIManager.Instance.SetModifyActive(IsModifyMode);
+        if (enemySpawner != null)
+        {
+            enemySpawner.SetEnemiesModifyMode(IsModifyMode);
+        }
     }
 
     public void StageClear()
@@ -58,7 +63,7 @@ public class GameManager : MonoBehaviour
 
     public void MapItemsClear()
     {
-        foreach(var item in itemList)
+        foreach (var item in itemList)
         {
             Destroy(item.gameObject);
         }
