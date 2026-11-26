@@ -31,7 +31,10 @@ public class UIManager : MonoBehaviour
     public void UpdateHP(float current, float max)
     {
         hpText.text = $"{current}/{max}";
-        hpBar.fillAmount = current / max;
+        if(hpBar != null)
+        {
+            hpBar.fillAmount = current / max;
+        }
     }
 
     public void SetModifyActive(bool active)
