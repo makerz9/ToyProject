@@ -23,6 +23,7 @@ public abstract class WeaponBase : MonoBehaviour
     //public GameManager GameManager => gameManager;
 
     private float cooldown;
+    [SerializeField] private SfxType setSfx = SfxType.None;
 
 
     void OnValidate() //Inspector에서 값을 바꿀 때마다 Unity가 에디터에서 자동으로 불러주는 함수
@@ -86,10 +87,12 @@ public abstract class WeaponBase : MonoBehaviour
     public virtual void OnAttached()
     {
         SettingEffect();
+        PlaySetSound();
     }
     public virtual void OnDetached()
     {
         SettingEffect();
+        PlaySetSound();
     }
 
     protected void SettingEffect()
@@ -100,5 +103,11 @@ public abstract class WeaponBase : MonoBehaviour
             settingParticle.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             settingParticle.Play();
         }
+    }
+
+    private void PlaySetSound()
+    {
+        if (setSfx == SfxType.None) return;                  // 설정 안 했으면 무시
+        SoundManager.Instance.PlaySFX(setSfx);
     }
 }

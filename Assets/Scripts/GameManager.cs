@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -15,10 +16,12 @@ public class GameManager : MonoBehaviour
             if(isModifyMode)
             {
                 Time.timeScale = 0f;
+                PlaySound();
             }
             else
             {
                 Time.timeScale = 1f;
+                PlaySound();
             }
         }
     }
@@ -27,6 +30,10 @@ public class GameManager : MonoBehaviour
     private Transform playerTransform;  // 플레이어 주면 아이템 생성을 위한 임시변수.
 
     private List<GameObject> itemList;
+
+
+    [SerializeField] private AudioClip stageBgm;
+    [SerializeField] private SfxType soundSfx = SfxType.None;
 
     private void Awake()
     {
@@ -46,6 +53,8 @@ public class GameManager : MonoBehaviour
         playerTransform = findGo.transform;
 
         itemList = new List<GameObject>();
+
+        SoundManager.Instance.PlayBGM(stageBgm);
     }
 
     private void Update() // 아이템 생성 테스트용
@@ -102,5 +111,30 @@ public class GameManager : MonoBehaviour
     public void SetEnemySpawnerBeginStage(int stageIndex)
     {
         enemySpawner.BeginStage(stageIndex);
+    }
+    
+    private void PlaySound()
+    {
+        if (soundSfx == SfxType.None) return;                  // 설정 안 했으면 무시
+        SoundManager.Instance.PlaySFX(soundSfx);
+    }
+
+    public void GameOverTime0()
+    {
+        StartCoroutine(SlowToStop(4f));
+    }
+
+    private IEnumerator SlowToStop(float duration)
+    {
+        float t = 0f;
+
+        while (t < duration)
+        {
+            t += Time.unscaledDeltaTime;                           //  timeScale이 줄어도 실제 시간으로 셈
+            Time.timeScale = Mathf.Lerp(1f, 0f, t / duration);
+            yield return null;                          // 다음 프레임까지 쉬기
+        }
+
+        Time.timeScale = 0f;
     }
 }

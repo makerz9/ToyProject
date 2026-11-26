@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3650417695974856254}
   - component: {fileID: 798761296339196521}
   - component: {fileID: 777227460947050751}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: P1_Water.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
