@@ -52,15 +52,26 @@ public class UIManager : MonoBehaviour
         descriptionText.text = $"Name: {name}\nType: {attackType}\nDamage: {damage}";
     }
     
-    public void SetMouseOverDiscription(bool active, string iconText = null, string actionText = null, float posX = 0, float posY = 0)
+    public void SetMouseOverDiscription(bool active, string iconText = null, string actionText = null)
     {
         uiMouseOverItemDescription.SetActive(active);
         if(active)
         {
-            Vector3 position = new Vector3(posX, posY);
-            uiMouseOverItemDescription.transform.position = position;
             mouseOverIconText.text = iconText;
             mouseOverActionText.text = actionText;
+        }
+    }
+
+    public void SetMouseOverPos(float posX = 0, float posY = 0)
+    {
+        SetMouseOverPos(new Vector3(posX, posY, 0f));
+    }
+
+    public void SetMouseOverPos(Vector3 position)
+    {
+        if(uiMouseOverItemDescription.activeSelf)
+        {
+            uiMouseOverItemDescription.transform.position = position;
         }
     }
 

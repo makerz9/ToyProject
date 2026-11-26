@@ -1417,6 +1417,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -5
       objectReference: {fileID: 0}
+    - target: {fileID: 3891214098432101102, guid: 3c0bbbf09337c2d44a41065a73f81246, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3891214098432101102, guid: 3c0bbbf09337c2d44a41065a73f81246, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4901049372448617379, guid: 3c0bbbf09337c2d44a41065a73f81246, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
