@@ -327,7 +327,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1815221
 RectTransform:
   m_ObjectHideFlags: 0
@@ -8764,10 +8764,10 @@ RectTransform:
   - {fileID: 545093755}
   m_Father: {fileID: 2060153369}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1140, y: -75}
+  m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &158236655
 MonoBehaviour:
@@ -24257,16 +24257,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
   hpBar: {fileID: 1499463951}
+  hpDelayBar: {fileID: 0}
   hpText: {fileID: 1499463950}
   uiModifyMode: {fileID: 442431127}
   uiSelectedItemDescription: {fileID: 0}
   descriptionText: {fileID: 0}
+  uiMouseOverItemDescription: {fileID: 0}
+  mouseOverIconText: {fileID: 0}
+  mouseOverActionText: {fileID: 0}
   inventorySlots:
   - {fileID: 1425999348}
   - {fileID: 100995400}
   inventoryAreas:
   - {fileID: 1321480191}
   - {fileID: 1167096831}
+  gameOverUI: {fileID: 0}
+  hpUI: {fileID: 0}
+  fadeUI: {fileID: 0}
+  restartBTN: {fileID: 0}
 --- !u!4 &484066605 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5521161528343816593, guid: 40eef8e8ad2ef754e8ff32abf724db72, type: 3}
@@ -43325,6 +43333,7 @@ MonoBehaviour:
   moveSpeed: 5
   dieEffect: {fileID: 0}
   dieEffectLifeTime: 2
+  dieSfx: 0
   playerTable: {fileID: 11400000, guid: b30ed3756cf4c73498b1be409cdc27da, type: 2}
 --- !u!114 &805609240
 MonoBehaviour:
@@ -71604,10 +71613,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1815221}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 960, y: -465}
+  m_SizeDelta: {x: 1880, y: 111.72}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1313920205
 MonoBehaviour:
@@ -80776,10 +80785,10 @@ RectTransform:
   - {fileID: 1875315696}
   m_Father: {fileID: 2060153369}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 740, y: -75}
+  m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1471178099
 MonoBehaviour:
@@ -111668,6 +111677,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   enemySpawner: {fileID: 1689597451}
+  stageBgm: {fileID: 0}
+  soundSfx: 0
 --- !u!4 &2031598750
 Transform:
   m_ObjectHideFlags: 0
@@ -113495,10 +113506,10 @@ RectTransform:
   - {fileID: 158236654}
   m_Father: {fileID: 1815221}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 960, y: -595.86}
+  m_SizeDelta: {x: 1880, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2060153370
 MonoBehaviour:
