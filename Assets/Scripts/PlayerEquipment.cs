@@ -219,8 +219,7 @@ public class PlayerEquipment : MonoBehaviour
         dragRotation = SelectedObject.transform.rotation;
         dragScale = SelectedObject.transform.lossyScale;
 
-        bool fromPoint = originalParent != null &&
-                 System.Array.IndexOf(equipmentPoints, originalParent.gameObject) >= 0;
+        bool fromPoint = originalParent != null && Array.IndexOf(equipmentPoints, originalParent.gameObject) >= 0;
         currentEquipmentPoint = fromPoint ? originalParent.gameObject : null;
 
         state = EquipmentModifyState.Drag;
