@@ -200,6 +200,7 @@ MonoBehaviour:
   weaponDamage: 30
   weaponAttackInterval: 1
   settingParticle: {fileID: 1817813847825412002}
+  setSfx: 10
   projectilePrefab: {fileID: 2301730367917979950, guid: a3b090f77886a9942ac1edc994c99c00, type: 3}
   muzzle: {fileID: 7788247920957285338}
   muzzleFX: {fileID: 6469577707871459113}

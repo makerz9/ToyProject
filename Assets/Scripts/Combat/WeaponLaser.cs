@@ -12,6 +12,8 @@ public class WeaponLaser : WeaponBase
 
     [SerializeField] private GameObject hitEffectPrefab;
     [SerializeField] private float hitEffectLifeTime = 1f;
+    [SerializeField] private SfxType shootSfx = SfxType.None;
+    [SerializeField] private SfxType hitSfx = SfxType.None;
     protected override void Fire()
     {
         //throw new System.NotImplementedException();
@@ -29,10 +31,12 @@ public class WeaponLaser : WeaponBase
                 target.TakeDamage(weaponDamage);
 
             SpawnHitEffect(hit);
+            
         }
 
         GameObject fx = Instantiate(beamEffectPrefab, muzzle.position, muzzle.rotation);
         fx.transform.SetParent(muzzle);
+        PlayShootSound();
         Destroy(fx, effectLifeTime);
 
         // 확인용: Scene 창에 빨간 선 0.5초
@@ -53,7 +57,20 @@ public class WeaponLaser : WeaponBase
         Quaternion rot = Quaternion.LookRotation(-muzzle.forward);   // 레이저 반대 방향으로 튐
 
         GameObject fx = Instantiate(hitEffectPrefab, point, rot);
+        PlayHitSound();
         Destroy(fx, hitEffectLifeTime);
+    }
+
+    private void PlayShootSound()
+    {
+        if (shootSfx == SfxType.None) return;                  // 설정 안 했으면 무시
+        SoundManager.Instance.PlaySFX(shootSfx);
+    }
+
+    private void PlayHitSound()
+    {
+        if (hitSfx == SfxType.None) return;                  // 설정 안 했으면 무시
+        SoundManager.Instance.PlaySFX(hitSfx);
     }
 
     private void OnDrawGizmosSelected()

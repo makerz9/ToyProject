@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8967084488744150167}
   - component: {fileID: 7508076294484770006}
   - component: {fileID: 5290129781831134910}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Toy_Planet_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}

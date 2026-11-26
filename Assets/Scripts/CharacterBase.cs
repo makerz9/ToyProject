@@ -8,7 +8,7 @@ public abstract class CharacterBase : MonoBehaviour, IDamageable
     [SerializeField] protected float moveSpeed;
     [SerializeField] protected GameObject dieEffect;
     [SerializeField] protected float dieEffectLifeTime = 2f;
-
+    [SerializeField] private SfxType dieSfx = SfxType.None;
     protected float currentHp;
     protected GameManager gameManager;
     protected UIManager uiManager;
@@ -108,8 +108,14 @@ public abstract class CharacterBase : MonoBehaviour, IDamageable
     protected void SpawnDieEffect()
     {
         if (dieEffect == null) return;
-
+        PlayDieSound();
         GameObject fx = Instantiate(dieEffect, transform.position, Quaternion.identity);
         Destroy(fx, dieEffectLifeTime);
+    }
+
+    private void PlayDieSound()
+    {
+        if (dieSfx == SfxType.None) return;                  // 설정 안 했으면 무시
+        SoundManager.Instance.PlaySFX(dieSfx);
     }
 }
