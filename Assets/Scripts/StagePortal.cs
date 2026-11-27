@@ -21,7 +21,8 @@ public class StagePortal : MonoBehaviour
     private int currentStageIndex = 0;
     private bool isPlayerOnPortal = false;
     private bool isAllCleared = false;
-
+    [SerializeField] private SfxType portalSfx = SfxType.None;
+    [SerializeField] private CharacterPlayer playerobj;
     private void Start()
     {
         if (playerTransform == null)
@@ -60,13 +61,15 @@ public class StagePortal : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.E))
         {
             MoveToNextStage();
+
         }
     }
 
     public void MoveToNextStage()
     {
         if (stageObjects == null || stageObjects.Length == 0 || isAllCleared) return;
-
+        PlayPortalSound();
+        OnWarp();
         // 현재 스테이지 오브젝트 비활성화
         if (currentStageIndex < stageObjects.Length && stageObjects[currentStageIndex] != null)
         {
@@ -127,4 +130,16 @@ public class StagePortal : MonoBehaviour
             }
         }
     }
+
+    private void PlayPortalSound()
+    {
+        if (portalSfx == SfxType.None) return;                  // 설정 안 했으면 무시
+        SoundManager.Instance.PlaySFX(portalSfx);
+    }
+
+    private void OnWarp()
+    {
+        playerobj.WarpEffect();
+    }
+
 }

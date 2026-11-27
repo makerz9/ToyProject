@@ -38,6 +38,10 @@ public class EnemySpawner : MonoBehaviour
     private bool isPortalOpened = false;
     private StagePortal stagePortal;
 
+    [SerializeField] private SfxType clearSfx = SfxType.None;
+
+    [SerializeField] private CharacterPlayer playerobj;
+
     private void Start()
     {
         BeginStage(0);
@@ -74,10 +78,13 @@ public class EnemySpawner : MonoBehaviour
                 GameManager.Instance.StageClear(spawnPos);
                 portal.transform.position = spawnPos;
                 portal.SetActive(true);
+                PlayClearSound();
+                OnClear();
             }
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha1)) OnEndGame();
+
     }
 
     public void BeginStage(int stageIndex)
@@ -279,4 +286,17 @@ public class EnemySpawner : MonoBehaviour
             }
         }
     }
+
+    
+    private void PlayClearSound()
+    {
+        if (clearSfx == SfxType.None) return;                  // 설정 안 했으면 무시
+        SoundManager.Instance.PlaySFX(clearSfx);
+    }
+
+    private void OnClear()
+    {
+        playerobj.ClearEffect();
+    }
+
 }

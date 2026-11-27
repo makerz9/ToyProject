@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class CharacterPlayer : CharacterBase
@@ -7,6 +8,9 @@ public class CharacterPlayer : CharacterBase
 
     
     public PlayerTableSO playerTable;
+
+    [SerializeField] private GameObject ClearEff; 
+    [SerializeField] private GameObject WarpEff; 
 
     protected override void Start()
     {
@@ -38,5 +42,17 @@ public class CharacterPlayer : CharacterBase
         GameManager.Instance?.GameOverTime0();
         gameObject.SetActive(false);
         
+    }
+
+    public void WarpEffect()
+    {
+        WarpEff.SetActive(false);
+        WarpEff.SetActive(true);
+    }
+    public void ClearEffect()
+    {
+
+        ClearEff.SetActive(false);
+        ClearEff.SetActive(true);
     }
 }

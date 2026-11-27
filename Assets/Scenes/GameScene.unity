@@ -27035,7 +27035,7 @@ Transform:
   m_GameObject: {fileID: 772781889}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 18.59059, y: 0.00001, z: -14.06725}
+  m_LocalPosition: {x: 18.59059, y: -0.5, z: -14.06725}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -28123,6 +28123,8 @@ MonoBehaviour:
   dieEffectLifeTime: 2
   dieSfx: 0
   playerTable: {fileID: 11400000, guid: b30ed3756cf4c73498b1be409cdc27da, type: 2}
+  ClearEff: {fileID: 0}
+  WarpEff: {fileID: 0}
 --- !u!114 &805609240
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37755,7 +37757,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.5
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -37954,60 +37956,81 @@ MonoBehaviour:
   - Type: 0
     audioclip: {fileID: 0}
     volume: 1
+    minInterval: 0.1
   - Type: 1
     audioclip: {fileID: 8300000, guid: ccc1808c32e473e40a1f39954f271eea, type: 3}
-    volume: 0.3
+    volume: 0.5
+    minInterval: 0.1
   - Type: 2
     audioclip: {fileID: 8300000, guid: 2919ddaa28c5e5d499bc156b71ba97ed, type: 3}
-    volume: 0.3
+    volume: 0.5
+    minInterval: 0.1
   - Type: 3
     audioclip: {fileID: 8300000, guid: 94ed063421c9c484f8efc5911c5eefb1, type: 3}
-    volume: 0.2
+    volume: 0.1
+    minInterval: 0.1
   - Type: 4
     audioclip: {fileID: 8300000, guid: 749b5f39146de1e4f8c31dec77a1a819, type: 3}
-    volume: 0.2
+    volume: 0.1
+    minInterval: 0.1
   - Type: 5
     audioclip: {fileID: 8300000, guid: 1f6486f92d60efd48a3b22d766ebac37, type: 3}
-    volume: 1
+    volume: 0.8
+    minInterval: 0.1
   - Type: 6
     audioclip: {fileID: 8300000, guid: 6bb38bef07859ba4b854179734e4fdb4, type: 3}
-    volume: 0.8
+    volume: 1
+    minInterval: 0.1
   - Type: 7
     audioclip: {fileID: 8300000, guid: 6bf225ad282bdfe4dafb7223a271b333, type: 3}
     volume: 0.3
+    minInterval: 0.1
   - Type: 8
     audioclip: {fileID: 8300000, guid: c2390e9d1ffe2b540ad08d31baf4429f, type: 3}
     volume: 1
+    minInterval: 0.1
   - Type: 9
     audioclip: {fileID: 8300000, guid: 7803901da791eea47b7d939af06888f6, type: 3}
     volume: 0.8
+    minInterval: 0.1
   - Type: 10
     audioclip: {fileID: 8300000, guid: 61c90a05c85e76a4fb4e717e91d60ffc, type: 3}
-    volume: 0.7
+    volume: 0.5
+    minInterval: 0.1
   - Type: 11
     audioclip: {fileID: 8300000, guid: 23129ca9f5ad18449b03aba6544d22b9, type: 3}
     volume: 1
+    minInterval: 0.1
   - Type: 12
     audioclip: {fileID: 8300000, guid: 20b7be81a7515ef4189899b6bed777b4, type: 3}
     volume: 1
+    minInterval: 0.1
   - Type: 13
     audioclip: {fileID: 8300000, guid: 17c112ac9232cc648a5f187f8b84e729, type: 3}
     volume: 0.7
+    minInterval: 0.1
   - Type: 14
     audioclip: {fileID: 8300000, guid: de0eddb4235da5c41ad1949746db04b0, type: 3}
-    volume: 1
+    volume: 0.6
+    minInterval: 0.1
   - Type: 15
     audioclip: {fileID: 8300000, guid: 7eb846e239d98d549b7d10977cb85309, type: 3}
     volume: 1
+    minInterval: 0.1
   - Type: 16
     audioclip: {fileID: 8300000, guid: bf956ae023204084da4661d30f8e6cb8, type: 3}
     volume: 0.7
+    minInterval: 0.1
   - Type: 17
     audioclip: {fileID: 8300000, guid: de0eddb4235da5c41ad1949746db04b0, type: 3}
     volume: 1
+    minInterval: 0.1
   - Type: 18
     audioclip: {fileID: 8300000, guid: 8e46319fa0036054aa8e31ec6ea1dc1b, type: 3}
     volume: 1
+    minInterval: 0.1
+  sfxMasterVolume: 1
+  bgmMasterVolume: 0.5
 --- !u!4 &1112065986
 Transform:
   m_ObjectHideFlags: 0
@@ -57971,6 +57994,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1562917456897592971, guid: 86e17a8eeb2588e428dc8191d54e3a4c, type: 3}
+      propertyPath: playerobj
+      value: 
+      objectReference: {fileID: 1776470322}
+    - target: {fileID: 1562917456897592971, guid: 86e17a8eeb2588e428dc8191d54e3a4c, type: 3}
       propertyPath: gameManager
       value: 
       objectReference: {fileID: 2031598749}
@@ -57983,10 +58010,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1271940962}
     - target: {fileID: 1562917456897592971, guid: 86e17a8eeb2588e428dc8191d54e3a4c, type: 3}
-      propertyPath: stageObjects.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 1562917456897592971, guid: 86e17a8eeb2588e428dc8191d54e3a4c, type: 3}
       propertyPath: 'stageObjects.Array.data[0]'
       value: 
       objectReference: {fileID: 781208743}
@@ -57994,10 +58017,6 @@ PrefabInstance:
       propertyPath: 'stageObjects.Array.data[1]'
       value: 
       objectReference: {fileID: 772781889}
-    - target: {fileID: 1562917456897592971, guid: 86e17a8eeb2588e428dc8191d54e3a4c, type: 3}
-      propertyPath: stageSpawnPoints.Array.size
-      value: 2
-      objectReference: {fileID: 0}
     - target: {fileID: 1562917456897592971, guid: 86e17a8eeb2588e428dc8191d54e3a4c, type: 3}
       propertyPath: 'stageSpawnPoints.Array.data[0]'
       value: 
@@ -58049,10 +58068,6 @@ PrefabInstance:
     - target: {fileID: 8016606712551492860, guid: 86e17a8eeb2588e428dc8191d54e3a4c, type: 3}
       propertyPath: m_Name
       value: Portal
-      objectReference: {fileID: 0}
-    - target: {fileID: 8016606712551492860, guid: 86e17a8eeb2588e428dc8191d54e3a4c, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -59494,6 +59509,8 @@ MonoBehaviour:
   spawnInterval: 1.5
   returnDelay: 2
   portal: {fileID: 1658577296}
+  clearSfx: 11
+  playerobj: {fileID: 1776470322}
 --- !u!4 &1689597452
 Transform:
   m_ObjectHideFlags: 0
@@ -63744,6 +63761,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5521161528343816593, guid: 40eef8e8ad2ef754e8ff32abf724db72, type: 3}
   m_PrefabInstance: {fileID: 1772546335}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1776470322 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7682468125269873007, guid: 52151c4dd8f9bed4e934a4501e380ddc, type: 3}
+  m_PrefabInstance: {fileID: 588577276}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e670d388fda4e3499f05d13d228be61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterPlayer
 --- !u!1001 &1779289454
 PrefabInstance:
   m_ObjectHideFlags: 0
