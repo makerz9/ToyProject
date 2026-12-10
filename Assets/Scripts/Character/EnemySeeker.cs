@@ -12,7 +12,7 @@ public class EnemySeeker : CharacterEnemy
 
         Vector3 spawnPos = firePoint != null ? firePoint.position : transform.position + Vector3.up;
         Vector3 direction = (target.position - spawnPos).normalized;
-
+        //&*(
         GameObject proj = Instantiate(projectilePrefab, spawnPos, Quaternion.LookRotation(direction));
         
         proj.GetComponent<Projectile>()?.Init(damage); // 투사체 스크립트에 데미지 전달

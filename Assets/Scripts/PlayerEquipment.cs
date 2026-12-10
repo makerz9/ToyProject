@@ -62,6 +62,7 @@ public class PlayerEquipment : MonoBehaviour
             mainCamera = Camera.main;
         }
 
+
         equipments[0] = Instantiate(
             equipmentPrefabs[UnityEngine.Random.Range(0, equipmentPrefabs.Length)],
             equipmentPoints[0].transform);

@@ -185,6 +185,7 @@ public class EnemySpawner : MonoBehaviour
         CharacterEnemy enemy = PopFromPool(targetPrefab);
         if (enemy == null)
         {
+            //&*(
             enemy = Instantiate(targetPrefab, transform);
             enemy.OnDead.AddListener(() => HandleEnemyDead(enemy));
         }

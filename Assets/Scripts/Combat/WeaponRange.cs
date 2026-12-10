@@ -8,6 +8,7 @@ public class WeaponRange : WeaponBase
 
     protected override void Fire()
     {
+        //&*(
         Projectile p = Instantiate(projectilePrefab, muzzle.position, muzzle.rotation);
         p.Init(weaponDamage);
 

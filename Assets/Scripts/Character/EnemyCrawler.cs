@@ -41,9 +41,9 @@ public class EnemyCrawler : CharacterEnemy
         // 방향: 맞은 자리 → 적 쪽 (불꽃이 적 쪽으로 튐)
         Vector3 dir = (transform.position - hitPoint).normalized;
         if (dir == Vector3.zero) dir = -transform.forward;
-
+        //&*(
         GameObject fx = Instantiate(hitEffect, hitPoint, Quaternion.LookRotation(dir));
-        Destroy(fx, hitEffectLifeTime);
+        Destroy(fx, hitEffectLifeTime);///$%^
     }
 
 

@@ -25,6 +25,6 @@ public class BeamShrink : MonoBehaviour
             startScale.z * thickness);                       // 길이는 그대로
 
         if (t >= 1f)
-            Destroy(gameObject);
+            Destroy(gameObject);///$%^
     }
 }

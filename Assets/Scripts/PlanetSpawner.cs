@@ -61,7 +61,7 @@ public class PlanetSpawner : MonoBehaviour
         }
     }
 
-    public void ClearPlanets()
+    public void ClearPlanets() ///$%^
     {
         for (int i = spawnedPlanets.Count - 1; i >= 0; i--)
         {

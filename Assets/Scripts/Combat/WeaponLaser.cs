@@ -33,11 +33,11 @@ public class WeaponLaser : WeaponBase
             SpawnHitEffect(hit);
             
         }
-
+        //&*(
         GameObject fx = Instantiate(beamEffectPrefab, muzzle.position, muzzle.rotation);
         fx.transform.SetParent(muzzle);
         PlayShootSound();
-        Destroy(fx, effectLifeTime);
+        Destroy(fx, effectLifeTime);///$%^
 
         // 확인용: Scene 창에 빨간 선 0.5초
         Debug.DrawRay(muzzle.position, muzzle.forward * range, Color.red, 0.5f);
@@ -56,9 +56,10 @@ public class WeaponLaser : WeaponBase
 
         Quaternion rot = Quaternion.LookRotation(-muzzle.forward);   // 레이저 반대 방향으로 튐
 
+        //&*(
         GameObject fx = Instantiate(hitEffectPrefab, point, rot);
         PlayHitSound();
-        Destroy(fx, hitEffectLifeTime);
+        Destroy(fx, hitEffectLifeTime);///$%^
     }
 
     private void PlayShootSound()

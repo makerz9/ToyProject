@@ -61,6 +61,7 @@ public class Inventory3DSlot : MonoBehaviour
 
         storedEquipment = equipment;
 
+        
         previewObject = Instantiate(
             info.PreviewPrefab,
             previewPoint

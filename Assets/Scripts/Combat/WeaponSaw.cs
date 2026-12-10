@@ -87,8 +87,9 @@ public class WeaponSaw : WeaponBase
         // 중심이 적 안에 들어가 있으면 방향이 0이 됨 → 톱 앞쪽으로 대신
         if (dir == Vector3.zero) dir = transform.forward;
 
+        //&*(
         GameObject fx = Instantiate(hitEffectPrefab, hitPoint, Quaternion.LookRotation(dir)); //!@#
-        Destroy(fx, hitEffectLifeTime);
+        Destroy(fx, hitEffectLifeTime); ///$%^
     }
 
 
