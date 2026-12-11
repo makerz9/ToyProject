@@ -35,6 +35,20 @@ public class GameManager : MonoBehaviour
     [SerializeField] private AudioClip stageBgm;
     [SerializeField] private SfxType soundSfx = SfxType.None;
 
+    [SerializeField] private GameObject buildinfo;
+    private void OnEnable()
+    {
+        enemySpawner.OnStageCleared += StageClear;          // StageClear(Vector3)와 모양이 같아서 바로 연결
+        enemySpawner.OnAllStagesCleared += GameOverTime0;
+    }
+
+    private void OnDisable()
+    {
+        enemySpawner.OnStageCleared -= StageClear;
+        enemySpawner.OnAllStagesCleared -= GameOverTime0;
+    }
+
+
     private void Awake()
     {
         if(Instance != null && Instance != this)
@@ -45,6 +59,8 @@ public class GameManager : MonoBehaviour
         Instance = this;
     }
     
+
+
     private void Start()
     {
         equipmentSpawner = GetComponent<EquipmentSpawner>();
@@ -53,7 +69,7 @@ public class GameManager : MonoBehaviour
         playerTransform = findGo.transform;
 
         itemList = new List<GameObject>();
-
+        buildinfo.SetActive(true);
         SoundManager.Instance.PlayBGM(stageBgm);
     }
 
@@ -73,6 +89,7 @@ public class GameManager : MonoBehaviour
         {
             enemySpawner.SetEnemiesModifyMode(IsModifyMode);
         }
+        buildinfo.SetActive(false);
     }
 
     public void StageClear(Vector3 pos)

@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;   // 맨 위에 추가
 
 public class StagePortal : MonoBehaviour
 {
@@ -23,6 +24,14 @@ public class StagePortal : MonoBehaviour
     private bool isAllCleared = false;
     [SerializeField] private SfxType portalSfx = SfxType.None;
     [SerializeField] private CharacterPlayer playerobj;
+
+    private InputAction interactAction;
+
+    private void Awake()
+    {
+        interactAction = InputSystem.actions.FindAction("Interact");
+    }
+
     private void Start()
     {
         if (playerTransform == null)
@@ -58,7 +67,8 @@ public class StagePortal : MonoBehaviour
     {
         if (!isPlayerOnPortal || isAllCleared) return;
 
-        if (Input.GetKeyDown(KeyCode.E))
+        //if (Input.GetKeyDown(KeyCode.E)) //상호작용 (잘못된 위치?)
+        if(interactAction.WasPressedThisFrame())
         {
             MoveToNextStage();
 

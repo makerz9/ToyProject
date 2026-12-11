@@ -236,6 +236,7 @@ MonoBehaviour:
   projectilePrefab: {fileID: 2301730367917979950, guid: 924a4f3b5118d274eb72e5c08c62a87f, type: 3}
   muzzle: {fileID: 5488132625465439695}
   muzzleFX: {fileID: 2772639926097608722}
+  muzzleLight: {fileID: 3057768042388644396}
 --- !u!114 &1514244796072269364
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -403,6 +404,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: FX_Fireworks_Yellow_Large
       objectReference: {fileID: 0}
+    - target: {fileID: 8053903821692263572, guid: 246603a466e94a2479871a2db9ae34c1, type: 3}
+      propertyPath: flashOnEnable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9109723061691881457, guid: 246603a466e94a2479871a2db9ae34c1, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9109723061691881457, guid: 246603a466e94a2479871a2db9ae34c1, type: 3}
+      propertyPath: m_Color.g
+      value: 0.86989117
+      objectReference: {fileID: 0}
+    - target: {fileID: 9109723061691881457, guid: 246603a466e94a2479871a2db9ae34c1, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9109723061691881457, guid: 246603a466e94a2479871a2db9ae34c1, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -418,6 +439,17 @@ ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 7192262199860018858, guid: 246603a466e94a2479871a2db9ae34c1, type: 3}
   m_PrefabInstance: {fileID: 5019940251280162488}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &3057768042388644396 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8053903821692263572, guid: 246603a466e94a2479871a2db9ae34c1, type: 3}
+  m_PrefabInstance: {fileID: 5019940251280162488}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65f7fc7958a495b4cba083d256118757, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlash
 --- !u!1001 &6646227295416009519
 PrefabInstance:
   m_ObjectHideFlags: 0

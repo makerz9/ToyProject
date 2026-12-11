@@ -29,7 +29,8 @@ public class EnemySpawner : MonoBehaviour
     public GameObject portal;
 
     private readonly List<CharacterEnemy> enemies = new List<CharacterEnemy>();
-    private readonly List<CharacterEnemy> enemyPool = new List<CharacterEnemy>();
+    //private readonly List<CharacterEnemy> enemyPool = new List<CharacterEnemy>();
+    // 프리팹 → 그 프리팹 전용 풀
 
     private int currentStageIndex = 0;
     private int deadCount = 0;
@@ -41,6 +42,14 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private SfxType clearSfx = SfxType.None;
 
     [SerializeField] private CharacterPlayer playerobj;
+
+    private readonly HashSet<CharacterEnemy> registered = new();
+
+    //===========================================
+    public event Action<Vector3> OnStageCleared;   // 스테이지 클리어 (포탈 위치 전달)
+    public event Action OnAllStagesCleared;        // 전체 클리어
+
+    public IReadOnlyList<CharacterEnemy> Enemies => enemies; //적 목록을 밖에서 읽을 수만
 
     private void Start()
     {
@@ -70,16 +79,18 @@ public class EnemySpawner : MonoBehaviour
                 
                 if(stagePortal.StageCount == currentStageIndex)
                 {
-                    UIManager.Instance?.OnGameOver(true);
-                    GameManager.Instance?.GameOverTime0();
+                    //UIManager.Instance?.OnGameOver(true);
+                    //GameManager.Instance?.GameOverTime0();
+                    OnAllStagesCleared?.Invoke(); //방송
                     return;
                 }
 
-                GameManager.Instance.StageClear(spawnPos);
+                //GameManager.Instance.StageClear(spawnPos);
                 portal.transform.position = spawnPos;
                 portal.SetActive(true);
                 PlayClearSound();
-                OnClear();
+                //OnClear();
+                OnStageCleared?.Invoke(spawnPos); //방송
             }
         }
 
@@ -106,21 +117,15 @@ public class EnemySpawner : MonoBehaviour
         SpawnStage(countToSpawn);
     }
 
+    // ClearActiveEnemiesForStageTransition 전체
     private void ClearActiveEnemiesForStageTransition()
     {
+        // ClearActiveEnemiesForStageTransition 안
         for (int i = enemies.Count - 1; i >= 0; i--)
         {
             CharacterEnemy enemy = enemies[i];
             enemies.RemoveAt(i);
-
-            if (enemy != null)
-            {
-                enemy.gameObject.SetActive(false);
-                if (!enemyPool.Contains(enemy))
-                {
-                    enemyPool.Add(enemy);
-                }
-            }
+            if (enemy != null) PoolManager.Instance.Release(enemy.gameObject);
         }
     }
 
@@ -182,16 +187,10 @@ public class EnemySpawner : MonoBehaviour
             return;
         }
 
-        CharacterEnemy enemy = PopFromPool(targetPrefab);
-        if (enemy == null)
-        {
-            //&*(
-            enemy = Instantiate(targetPrefab, transform);
-            enemy.OnDead.AddListener(() => HandleEnemyDead(enemy));
-        }
+        CharacterEnemy enemy = PoolManager.Instance.Get(targetPrefab, navPos, Quaternion.identity);
 
-        enemy.transform.position = navPos;
-        enemy.gameObject.SetActive(true);
+        if (registered.Add(enemy))                                   // 처음 보는 적이면 true
+            enemy.OnDead.AddListener(() => HandleEnemyDead(enemy));  // → 이벤트 연결은 딱 한 번
 
         NavMeshAgent agent = enemy.GetComponent<NavMeshAgent>();
         if (agent != null && agent.isOnNavMesh)
@@ -227,19 +226,7 @@ public class EnemySpawner : MonoBehaviour
         return false;
     }
 
-    private CharacterEnemy PopFromPool(CharacterEnemy targetPrefab)
-    {
-        for (int i = enemyPool.Count - 1; i >= 0; i--)
-        {
-            CharacterEnemy candidate = enemyPool[i];
-            if (candidate != null && candidate.name.StartsWith(targetPrefab.name))
-            {
-                enemyPool.RemoveAt(i);
-                return candidate;
-            }
-        }
-        return null;
-    }
+
 
     private void HandleEnemyDead(CharacterEnemy enemy)
     {
@@ -248,8 +235,11 @@ public class EnemySpawner : MonoBehaviour
         lastDeadPosition = enemy.transform.position;
         hasDeadPosition = true;
 
+
         enemies.Remove(enemy);
         deadCount++;
+        HitStop.Instance?.Stop(0.075f);
+        CameraPunch.Instance?.Punch();
         StartCoroutine(CoReturnToPoolEnemy(enemy));
     }
 
@@ -258,11 +248,7 @@ public class EnemySpawner : MonoBehaviour
         yield return new WaitForSeconds(returnDelay);
         if (enemy != null)
         {
-            enemy.gameObject.SetActive(false);
-            if (!enemyPool.Contains(enemy))
-            {
-                enemyPool.Add(enemy);
-            }
+            PoolManager.Instance.Release(enemy.gameObject);
         }
     }
 

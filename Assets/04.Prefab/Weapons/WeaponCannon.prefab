@@ -204,6 +204,7 @@ MonoBehaviour:
   projectilePrefab: {fileID: 2301730367917979950, guid: a3b090f77886a9942ac1edc994c99c00, type: 3}
   muzzle: {fileID: 7788247920957285338}
   muzzleFX: {fileID: 6469577707871459113}
+  muzzleLight: {fileID: 3557305724298986304}
 --- !u!114 &6783769362780310494
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -315,6 +316,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7788247920957285338}
     m_Modifications:
+    - target: {fileID: 812499844443204291, guid: 31ce7d31f81d02844aa569d0adb9450b, type: 3}
+      propertyPath: flashOnEnable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1940944016047350182, guid: 31ce7d31f81d02844aa569d0adb9450b, type: 3}
+      propertyPath: m_Color.g
+      value: 0.5087234
+      objectReference: {fileID: 0}
+    - target: {fileID: 1940944016047350182, guid: 31ce7d31f81d02844aa569d0adb9450b, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7192262199875209044, guid: 31ce7d31f81d02844aa569d0adb9450b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.007
@@ -364,6 +377,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 31ce7d31f81d02844aa569d0adb9450b, type: 3}
+--- !u!114 &3557305724298986304 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 812499844443204291, guid: 31ce7d31f81d02844aa569d0adb9450b, type: 3}
+  m_PrefabInstance: {fileID: 4186239858363525507}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65f7fc7958a495b4cba083d256118757, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlash
 --- !u!198 &6469577707871459113 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 7192262199860018858, guid: 31ce7d31f81d02844aa569d0adb9450b, type: 3}

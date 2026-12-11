@@ -20,6 +20,8 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject uiModifyMode;
     [SerializeField] private GameObject uiSelectedItemDescription;
 
+    [SerializeField] private EnemySpawner enemySpawner;
+
     [SerializeField] private TMP_Text descriptionText;
     [SerializeField] private GameObject uiMouseOverItemDescription;
     [SerializeField] private TMP_Text mouseOverIconText;
@@ -38,6 +40,20 @@ public class UIManager : MonoBehaviour
     [SerializeField] private Image titleImage;
     [SerializeField] private TMP_Text titleText;
 
+    private void OnEnable()
+    {
+        enemySpawner.OnAllStagesCleared += HandleAllCleared;
+        player.OnPlayerHpChanged += HandleHpChanged;
+    } 
+    private void OnDisable()
+    {
+        enemySpawner.OnAllStagesCleared -= HandleAllCleared;
+        player.OnPlayerHpChanged -= HandleHpChanged;
+    }
+
+    [SerializeField] private CharacterPlayer player;
+    [SerializeField] private GameObject lowHp;
+
     private void Awake()
     {
         if(Instance != null && Instance != this)
@@ -54,6 +70,8 @@ public class UIManager : MonoBehaviour
         gameOverUI.gameObject.SetActive(false);
         restartBTN.onClick.AddListener(() => OnGameRestart());
     }
+
+
 
     public void UpdateHP(float current, float max)
     {
@@ -198,4 +216,14 @@ public class UIManager : MonoBehaviour
         cg.alpha = to;                                // 끝 값을 정확히 맞춤
         cg.blocksRaycasts = to > 0f;                  // 안 보이면 클릭도 막지 않게
     }
+
+    private void HandleAllCleared() => OnGameOver(true);    // 방송 모양(매개변수 없음)에 맞춘 연결용 함수
+
+    private void HandleHpChanged(float hp, float maxHp)
+    {
+        UpdateHP(hp, maxHp);
+        lowHp.SetActive(hp > 0 && hp <= maxHp * 0.2f);   // 0보다 크고 20% 이하일 때만 켬
+    }
+
+    
 }

@@ -109,8 +109,8 @@ public abstract class CharacterBase : MonoBehaviour, IDamageable
     {
         if (dieEffect == null) return;
         PlayDieSound();
-        GameObject fx = Instantiate(dieEffect, transform.position, Quaternion.identity);//&*(
-        Destroy(fx, dieEffectLifeTime);///$%^
+        GameObject fx = PoolManager.Instance.Get(dieEffect, transform.position, Quaternion.identity);
+        PoolManager.Instance.Release(fx, dieEffectLifeTime);
     }
 
     private void PlayDieSound()
